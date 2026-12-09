@@ -1354,6 +1354,16 @@
         color: #00d4ff;
         font-weight: 600;
     }
+    #palmares .palmares-thumbs {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: 132px;
+    }
+    #palmares .palmares-thumbs .palmares-thumb {
+        aspect-ratio: 2.15 / 1;
+        object-position: center;
+    }
     @media (max-width: 768px) {
         #palmares {
             padding: 40px 20px;
@@ -1374,6 +1384,11 @@
             grid-template-columns: 64px 1fr;
         }
         #palmares .palmares-thumb {
+            grid-column: 2;
+            width: 100%;
+            max-width: 280px;
+        }
+        #palmares .palmares-thumbs {
             grid-column: 2;
             width: 100%;
             max-width: 280px;
@@ -1460,6 +1475,22 @@
             <h2 id="palmares-titre">🏆 Palmarès 2026</h2>
             <p class="palmares-intro">Nos résultats marquants de la saison. Chaque ligne renvoie au compte rendu complet.</p>
             <ul class="palmares-list">
+                <li class="palmares-row has-proof">
+                    <a class="palmares-link" href="/blog#article-wec-team-6h-s13-2026">
+                        <span class="palmares-pos">P5<small>mondial</small></span>
+                        <span>
+                            <span class="palmares-event">Championnat WEC Team 6H, Saison 13</span>
+                            <span class="palmares-detail">5e au classement général, 1re équipe française et 1re marque (Porsche) avec l'équipage GT3 Alpha : Anthony, Maceo et Nicolas.</span>
+                            <span class="palmares-proof">✔ Captures du jeu à l'appui · lire l'article</span>
+                        </span>
+                        <span class="palmares-thumbs">
+                            <img class="palmares-thumb" src="preuve-wec-6h-s13-overall.webp" alt="Capture in-game : SimTek Performance Alpha GT3 A 5e au classement général du WEC Team 6H saison 13" width="1400" height="652" loading="lazy">
+                            <img class="palmares-thumb" src="preuve-wec-6h-s13-france.webp" alt="Capture in-game : SimTek Performance Alpha GT3 A 1re équipe française du WEC Team 6H saison 13" width="1400" height="657" loading="lazy">
+                            <img class="palmares-thumb" src="preuve-wec-6h-s13-marque.webp" alt="Capture in-game : SimTek Performance Alpha GT3 A 1re Porsche (classement Marque) du WEC Team 6H saison 13" width="1400" height="654" loading="lazy">
+                        </span>
+                        <span class="palmares-date">6 déc. 2026</span>
+                    </a>
+                </li>
                 <li class="palmares-row is-win has-proof">
                     <a class="palmares-link" href="/blog#article-24h-lemans-double-victoire-2026">
                         <span class="palmares-pos">P1<small>Hypercar</small></span>
