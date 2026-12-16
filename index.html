@@ -62,1338 +62,710 @@
     <title>SimTek Performance — Team Esport Simracing | Le Mans Ultimate France</title>
     
     
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #000000;
-            color: #ffffff;
-            line-height: 1.6;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 60px;
-            background: rgba(0, 0, 0, 0.95);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 26, 117, 0.2);
-            transition: transform 0.3s ease;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .logo-img {
-            height: 80px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 40px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 500;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: #ff1a75;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(135deg, #ff1a75 0%, #00d4ff 100%);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .cta-button {
-            background: linear-gradient(135deg, #ff1a75 0%, #ff5da8 100%);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 26, 117, 0.4);
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 26, 117, 0.6);
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 6px;
-            cursor: pointer;
-            z-index: 1001;
-        }
-
-        .hamburger span {
-            width: 30px;
-            height: 3px;
-            background: #ff1a75;
-            border-radius: 3px;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(9px, 9px);
-        }
-
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(9px, -9px);
-        }
-
-        .mobile-only { display: none; }
-        .desktop-only { display: block; }
-
-        /* H1 visible uniquement pour les moteurs de recherche */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-        
-        .join-button-mobile {
-            display: none;
-            background: linear-gradient(135deg, #ff1a75 0%, #ff5da8 100%);
-            color: white;
-            text-decoration: none;
-            padding: 15px 40px;
-            border-radius: 50px;
-            text-align: center;
-            margin: 30px auto;
-            max-width: 300px;
-            font-weight: 700;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 26, 117, 0.4);
-        }
-        
-        .join-button-mobile:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 25px rgba(255, 26, 117, 0.6);
-        }
-
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background: linear-gradient(135deg, rgba(0, 0, 0, 0.98) 0%, rgba(10, 10, 10, 0.98) 100%);
-            backdrop-filter: blur(20px);
-            z-index: 999;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .mobile-menu.active {
-            display: flex;
-            opacity: 1;
-        }
-
-        .mobile-menu-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            min-height: 100%;
-            gap: 20px;
-            overflow-y: auto;
-            padding: 20px 0;
-        }
-
-        .mobile-menu-links {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .mobile-menu-links a {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .mobile-menu-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 0;
-            height: 3px;
-            background: linear-gradient(135deg, #ff1a75 0%, #00d4ff 100%);
-            transition: width 0.3s ease;
-        }
-
-        .mobile-menu-links a:hover::after {
-            width: 100%;
-        }
-
-        .mobile-menu-links a:hover {
-            color: #ff1a75;
-            transform: scale(1.1);
-        }
-
-        .mobile-cta {
-            background: linear-gradient(135deg, #ff1a75 0%, #ff5da8 100%);
-            color: white;
-            border: none;
-            padding: 18px 50px;
-            border-radius: 50px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            text-transform: uppercase;
-            box-shadow: 0 8px 25px rgba(255, 26, 117, 0.5);
-            text-decoration: none;
-            display: inline-block;
-            transition: all 0.3s ease;
-        }
-
-        .mobile-cta:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(255, 26, 117, 0.7);
-        }
-
-        .hero {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 90vh;
-            padding: 60px 40px;
-            text-align: center;
-            background: transparent; /* pas de voile sombre sur la photo du hero */
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-video {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 80%;
-            max-height: 68vh;
-            object-fit: cover;
-            z-index: -1;
-            border-radius: 25px;
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 26, 117, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            aspect-ratio: 16/9; /* valeur par défaut, ajustée automatiquement au ratio réel de la vidéo */
-            contain: layout;
-        }
-
-        /* Vidéo affichée sur mobile — taille ajustée via media query */
-        .hero-video-mobile { display: none; }
-
-        .hero-photo-wrap {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 80%;
-            max-height: 68vh;
-            aspect-ratio: 3/2; /* valeur par défaut, ajustée automatiquement au ratio réel de la photo */
-            z-index: -1;
-            border-radius: 25px;
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 26, 117, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            contain: layout;
-            overflow: hidden;
-        }
-
-        .hero-photo {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        section {
-            padding: 80px 60px;
-        }
-
-        section h2 {
-            text-align: center;
-            font-size: 48px;
-            margin-bottom: 50px;
-            background: linear-gradient(135deg, #ff1a75 0%, #00d4ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 900;
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .card {
-            background: rgba(10, 10, 10, 0.9);
-            border: 1px solid rgba(255, 26, 117, 0.2);
-            border-radius: 20px;
-            padding: 30px;
-            transition: all 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(255, 26, 117, 0.6);
-            box-shadow: 0 20px 40px rgba(255, 26, 117, 0.3);
-        }
-
-        .card h3 {
-            font-size: 22px;
-            margin-bottom: 20px;
-            color: #ff1a75;
-            font-weight: 700;
-        }
-
-        .race-card {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .race-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(135deg, #ff1a75 0%, #00d4ff 100%);
-        }
-
-        .race-info {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .race-detail {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .race-detail:last-child {
-            border-bottom: none;
-        }
-
-        .race-label {
-            color: #b0b0d0;
-            font-size: 14px;
-        }
-
-        .race-value {
-            color: #00d4ff;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        #join {
-            background: #000000;
-        }
-
-        .join-container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .join-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .join-text {
-            width: 100%;
-        }
-
-        .join-text h3 {
-            font-size: 28px;
-            color: #ff1a75;
-            margin-bottom: 15px;
-            text-align: center;
-            font-weight: 900;
-        }
-
-        .join-text > p {
-            color: #b0b0d0;
-            font-size: 14px;
-            margin-bottom: 30px;
-            text-align: center;
-            line-height: 1.8;
-        }
-
-        .conditions-list {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-width: 700px;
-            margin: 0 auto 40px;
-        }
-
-        .condition-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-            padding: 18px 25px;
-            background: linear-gradient(135deg, rgba(10, 10, 10, 0.6) 0%, rgba(0, 0, 0, 0.6) 100%);
-            border: 1px solid rgba(255, 26, 117, 0.15);
-            border-radius: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .condition-item:hover {
-            border-color: rgba(255, 26, 117, 0.4);
-            transform: translateX(5px);
-        }
-
-        .condition-icon {
-            font-size: 32px;
-            flex-shrink: 0;
-        }
-
-        .condition-item h4 {
-            color: #00d4ff;
-            font-size: 16px;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .condition-item p {
-            color: #b0b0d0;
-            font-size: 13px;
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        .discord-box-centered {
-            background: linear-gradient(135deg, rgba(255, 26, 117, 0.15) 0%, rgba(0, 212, 255, 0.1) 100%);
-            border: 2px solid rgba(255, 26, 117, 0.3);
-            border-radius: 15px;
-            padding: 30px 40px;
-            text-align: center;
-            margin-top: 40px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .discord-box-centered h3 {
-            color: #ff1a75;
-            font-size: 20px;
-            margin-bottom: 12px;
-            font-weight: 900;
-        }
-
-        .discord-box-centered > p {
-            color: #b0b0d0;
-            font-size: 13px;
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-
-        .discord-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #ff1a75 0%, #ff5da8 100%);
-            color: white;
-            text-decoration: none;
-            padding: 12px 40px;
-            border-radius: 50px;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 26, 117, 0.4);
-            border: none;
-            cursor: pointer;
-        }
-
-        .discord-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 25px rgba(255, 26, 117, 0.6);
-        }
-
-        .recruitment-form {
-            background: rgba(10, 10, 10, 0.9);
-            border: 2px solid rgba(255, 26, 117, 0.3);
-            border-radius: 20px;
-            padding: 40px;
-            max-width: 800px;
-            margin: 50px auto 0;
-        }
-
-        .recruitment-form h3 {
-            font-size: 28px;
-            color: #ff1a75;
-            margin-bottom: 10px;
-            text-align: center;
-            font-weight: 900;
-        }
-
-        .recruitment-form > p {
-            text-align: center;
-            color: #b0b0d0;
-            font-size: 14px;
-            margin-bottom: 30px;
-        }
-
-        .form-section {
-            margin-bottom: 30px;
-        }
-
-        .form-section-title {
-            font-size: 18px;
-            color: #00d4ff;
-            margin-bottom: 15px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .form-group.full-width {
-            grid-column: 1 / -1;
-        }
-
-        .form-group label {
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .form-group label .required {
-            color: #ff1a75;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 26, 117, 0.3);
-            border-radius: 8px;
-            padding: 12px 15px;
-            color: #ffffff;
-            font-size: 14px;
-            font-family: inherit;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #ff1a75;
-            background: rgba(255, 26, 117, 0.1);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        .checkbox-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .checkbox-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .checkbox-item input[type="checkbox"],
-        .checkbox-item input[type="radio"] {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-            accent-color: #ff1a75;
-        }
-
-        .checkbox-item label {
-            color: #b0b0d0;
-            font-size: 14px;
-            cursor: pointer;
-            font-weight: 400;
-        }
-
-        .radio-group {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .submit-button {
-            background: linear-gradient(135deg, #ff1a75 0%, #ff5da8 100%);
-            color: white;
-            border: none;
-            padding: 15px 50px;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 26, 117, 0.4);
-            width: 100%;
-            margin-top: 20px;
-        }
-
-        .submit-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(255, 26, 117, 0.6);
-        }
-
-        .form-divider {
-            text-align: center;
-            margin: 30px 0;
-            color: #b0b0d0;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        footer {
-            background: rgba(0, 0, 0, 0.8);
-            border-top: 1px solid rgba(255, 26, 117, 0.2);
-            padding: 40px 60px;
-            text-align: center;
-            color: #b0b0d0;
-        }
-
-        footer p {
-            margin: 10px 0;
-            font-size: 14px;
-        }
-
-        .social-links {
-            margin-top: 20px;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .social-links a {
-            color: #ff1a75;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            color: #00d4ff;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .gallery-image-container {
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            border-radius: 20px;
-            aspect-ratio: 16 / 9;
-            box-shadow: 0 20px 60px rgba(255, 26, 117, 0.4);
-        }
-
-        .gallery-image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .gallery-image-container:hover img {
-            transform: scale(1.05);
-        }
-
-        @media (max-width: 900px) {
-            .gallery-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-        }
-
-        .gallery-image-container::after {
-            content: '🔍';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 48px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-
-        .gallery-image-container:hover::after {
-            opacity: 0.8;
-        }
-
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 10000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .lightbox.active {
-            display: flex;
-        }
-
-        .lightbox-content {
-            max-width: 90%;
-            max-height: 90%;
-            position: relative;
-        }
-
-        .lightbox-content img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 10px;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 40px;
-            color: white;
-            cursor: pointer;
-            background: rgba(255, 26, 117, 0.8);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
-
-        .lightbox-close:hover {
-            background: #ff1a75;
-            transform: rotate(90deg);
-        }
-
-        .lightbox-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 50px;
-            color: white;
-            cursor: pointer;
-            background: rgba(255, 26, 117, 0.6);
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
-
-        .lightbox-nav:hover {
-            background: #ff1a75;
-        }
-
-        .lightbox-prev { left: 20px; }
-        .lightbox-next { right: 20px; }
-        .lightbox-nav-mobile { display: none; } /* caché sur desktop */
-
-        @media (max-width: 768px) {
-            /* Lightbox mobile : image + boutons en colonne */
-            .lightbox {
-                flex-direction: column;
-                justify-content: center;
-                gap: 20px;
-                padding: 60px 10px 20px;
-            }
-            .lightbox-content {
-                max-width: 95%;
-                max-height: 70vh;
-            }
-            /* Cacher les boutons positionnés absolument sur mobile */
-            .lightbox-prev,
-            .lightbox-next {
-                display: none;
-            }
-            /* Afficher le wrapper boutons sous la photo */
-            .lightbox-nav-mobile {
-                display: flex;
-                gap: 30px;
-                justify-content: center;
-                flex-shrink: 0;
-            }
-            .lightbox-nav-mobile .lightbox-nav {
-                position: static;
-                transform: none;
-                width: 50px;
-                height: 50px;
-                font-size: 22px;
-            }
-            .lightbox-close {
-                top: 10px;
-                right: 10px;
-                width: 40px;
-                height: 40px;
-                font-size: 28px;
-            }
-        }
-
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 55px;
-            height: 55px;
-            background: linear-gradient(135deg, #ff1a75 0%, #ff5da8 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 1000;
-            box-shadow: 0 4px 15px rgba(255, 26, 117, 0.4);
-            transition: all 0.3s ease;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(100px);
-        }
-
-        .back-to-top.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .back-to-top:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 25px rgba(255, 26, 117, 0.6);
-        }
-
-        .back-to-top i {
-            font-size: 24px;
-            color: white;
-        }
-
-        .intro-section {
-            padding: 80px 60px;
-            max-width: 1200px;
-            margin: 0 auto;
-            min-height: 280px;
-            contain: layout;
-        }
-        @media (max-width: 768px) {
-            .intro-section {
-                padding: 40px 20px;
-                min-height: 480px;
-            }
-        }
-            opacity: 0;
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .scroll-animate.fade-in { transform: translateY(30px); }
-        .scroll-animate.slide-left { transform: translateX(-50px); }
-        .scroll-animate.scale-up { transform: scale(0.9); }
-
-        .scroll-animate.is-visible {
-            opacity: 1;
-            transform: translateY(0) translateX(0) scale(1);
-        }
-
-        .scroll-animate.delay-1 { transition-delay: 0.1s; }
-        .scroll-animate.delay-2 { transition-delay: 0.2s; }
-        .scroll-animate.delay-3 { transition-delay: 0.3s; }
-        .scroll-animate.delay-4 { transition-delay: 0.4s; }
-
-
-
-        @media (max-width: 768px) {
-            .hamburger { display: flex; padding: 12px; margin: -12px; }
-            .logo-img { height: 50px; }
-            .nav-links, nav .cta-button { display: none; }
-            .desktop-only { display: none !important; }
-            .mobile-only { display: block !important; }
-            #join .recruitment-form { display: none !important; }
-            .join-button-mobile { display: block; }
-            nav { padding: 15px 20px; }
-            .hero { padding: 40px 20px; min-height: 70vh; background: transparent; }
-            .hero-video { width: 95%; max-height: 45vh; }
-            .hero-photo-wrap { width: 95%; max-height: 45vh; }
-            section { padding: 40px 20px; }
-            h2 { font-size: 32px !important; }
-            .form-row { grid-template-columns: 1fr; }
-            .recruitment-form { padding: 30px 20px; }
-            .radio-group { flex-direction: column; }
-            .back-to-top { width: 50px; height: 50px; bottom: 20px; right: 20px; }
-            .back-to-top i { font-size: 20px; }
-
-        }
-
-
-
-        @media (max-width: 768px) {
-            #live { padding: 60px 20px !important; }
-            #live h2 { font-size: 32px !important; }
-        }
-    </style>
+    
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon_512.png">
     <link rel="apple-touch-icon" href="/favicon_512.png">
 
-<style id="simtek-mobile-menu-v2">
-@media (max-width: 768px) {
-    body.menu-open { overflow: hidden !important; }
 
-    nav {
-        min-height: 72px !important;
-        padding: 11px 18px !important;
-        background: rgba(0,0,0,.94) !important;
-        border-bottom: 1px solid rgba(255,26,117,.20) !important;
-        backdrop-filter: blur(18px) !important;
-        -webkit-backdrop-filter: blur(18px) !important;
-    }
 
-    .logo-img {
-        height: 48px !important;
-        max-width: 145px !important;
-        object-fit: contain !important;
-    }
 
-    .hamburger {
-        display: flex !important;
-        width: 46px !important;
-        height: 46px !important;
-        padding: 11px !important;
-        margin: 0 !important;
-        justify-content: center !important;
-        align-items: center !important;
-        gap: 5px !important;
-        border: 1px solid rgba(255,255,255,.10) !important;
-        border-radius: 14px !important;
-        background: rgba(255,255,255,.035) !important;
-        z-index: 1002 !important;
-    }
 
-    .hamburger span {
-        width: 24px !important;
-        height: 2px !important;
-        margin: 0 !important;
-        background: #ff2f83 !important;
-        border-radius: 10px !important;
-        transform-origin: center !important;
-    }
+    <!-- Polices auto-hébergées (dossier fonts/) -->
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+/* ═══════════════════════════════════════════════════════════
+   SimTek Performance — Refonte visuelle (index)
+   Sobre · lisible · sport auto. Contenu et SEO inchangés.
+   ═══════════════════════════════════════════════════════════ */
 
-    .hamburger.active span:nth-child(1) {
-        transform: translateY(7px) rotate(45deg) !important;
-    }
-    .hamburger.active span:nth-child(2) {
-        opacity: 0 !important;
-        transform: scaleX(0) !important;
-    }
-    .hamburger.active span:nth-child(3) {
-        transform: translateY(-7px) rotate(-45deg) !important;
-    }
-
-    .mobile-menu {
-        display: flex !important;
-        position: fixed !important;
-        inset: 0 !important;
-        width: 100% !important;
-        min-height: 100dvh !important;
-        height: 100vh !important;
-        padding: 92px 18px max(24px, env(safe-area-inset-bottom)) !important;
-        background:
-            radial-gradient(circle at 50% 14%, rgba(255,26,117,.13), transparent 32%),
-            linear-gradient(180deg, #050506 0%, #000 100%) !important;
-        z-index: 999 !important;
-        opacity: 0 !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-        transform: translateY(-10px) !important;
-        transition: opacity .22s ease, transform .22s ease, visibility .22s ease !important;
-        overflow-y: auto !important;
-    }
-
-    .mobile-menu.active {
-        opacity: 1 !important;
-        visibility: visible !important;
-        pointer-events: auto !important;
-        transform: translateY(0) !important;
-    }
-
-    .mobile-menu-content {
-        width: min(100%, 520px) !important;
-        min-height: calc(100dvh - 116px) !important;
-        margin: 0 auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        align-items: stretch !important;
-        gap: 18px !important;
-    }
-
-    .mobile-menu-heading {
-        color: #777 !important;
-        font-size: 11px !important;
-        line-height: 1 !important;
-        font-weight: 700 !important;
-        letter-spacing: .20em !important;
-        text-transform: uppercase !important;
-        padding: 0 6px 2px !important;
-    }
-
-    .mobile-menu-links {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 9px !important;
-        width: 100% !important;
-        align-items: stretch !important;
-    }
-
-    .mobile-menu-links .mobile-link,
-    .mobile-menu .mobile-link {
-        min-height: 54px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        padding: 14px 16px !important;
-        border: 1px solid rgba(255,255,255,.085) !important;
-        border-radius: 15px !important;
-        background: rgba(255,255,255,.026) !important;
-        color: #f4f4f4 !important;
-        font-family: "Segoe UI", Arial, sans-serif !important;
-        font-size: 13px !important;
-        line-height: 1.2 !important;
-        font-weight: 650 !important;
-        letter-spacing: .035em !important;
-        text-align: left !important;
-        text-transform: uppercase !important;
-        text-decoration: none !important;
-        transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease !important;
-    }
-
-    .mobile-menu-links .mobile-link::after {
-        display: none !important;
-    }
-
-    .mobile-menu-links .mobile-link.is-active {
-        color: #fff !important;
-        border-color: rgba(255,47,131,.74) !important;
-        background: linear-gradient(135deg, rgba(255,26,117,.24), rgba(255,26,117,.08)) !important;
-        box-shadow: inset 3px 0 0 #ff2f83 !important;
-    }
-
-    .mobile-menu-links .mobile-link:active {
-        transform: scale(.98) !important;
-    }
-
-    .mobile-cta,
-    .mobile-menu .cta-button {
-        width: 100% !important;
-        min-height: 56px !important;
-        margin: 2px 0 0 !important;
-        padding: 16px 22px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        border: 0 !important;
-        border-radius: 16px !important;
-        background: linear-gradient(135deg, #ff176f 0%, #ff4d9f 100%) !important;
-        color: #fff !important;
-        box-shadow: 0 12px 30px rgba(255,26,117,.24) !important;
-        font-family: "Segoe UI", Arial, sans-serif !important;
-        font-size: 14px !important;
-        font-weight: 800 !important;
-        letter-spacing: .06em !important;
-        text-transform: uppercase !important;
-        text-decoration: none !important;
-    }
-
-    .mobile-menu-signature {
-        margin-top: 4px !important;
-        color: rgba(255,255,255,.28) !important;
-        font-size: 9px !important;
-        font-weight: 700 !important;
-        letter-spacing: .28em !important;
-        text-align: center !important;
-    }
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
 }
 
-@media (max-width: 390px) {
-    .mobile-menu-links {
-        grid-template-columns: 1fr !important;
-    }
-    .mobile-menu-content {
-        justify-content: flex-start !important;
-        padding-top: 16px !important;
-    }
+:root {
+    --bg: #09090b;
+    --surface: #101013;
+    --surface-2: #17171b;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --text: #f3f3f5;
+    --text-soft: #c4c4cc;
+    --muted: #8e8e99;
+    --accent: #ff1a75;
+    --accent-hover: #ff4d96;
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --nav-h: 72px;
+    --maxw: 1200px;
+    --radius: 6px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    counter-reset: sec;
+}
+
+img { max-width: 100%; }
+::selection { background: var(--accent); color: #fff; }
+
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+/* Emojis décoratifs des titres : masqués visuellement, le texte reste dans la page */
+.emoji { display: none; }
+
+/* ─── Boutons ─────────────────────────────────────────────── */
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: var(--radius);
+    padding: 12px 22px;
+    font: 600 14px/1 var(--sans);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color .2s ease;
+}
+.cta-button:hover { background: var(--accent-hover); }
+
+/* ─── Navigation ──────────────────────────────────────────── */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    height: var(--nav-h);
+    padding: 0 40px;
+    background: rgba(9, 9, 11, 0.9);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+}
+/* Logo : le fichier est un carré 600×600 avec le logo au centre.
+   On le recadre sur le logo, et on éclaircit le « SIM » noir pour qu'il reste lisible sur fond sombre. */
+.logo { position: relative; flex-shrink: 0; width: 190px; height: 58px; overflow: hidden; }
+.logo-img {
+    display: block;
+    width: 300px; height: auto; max-width: none;
+    margin: -125px 0 0 -54px;
+    filter: invert(1) hue-rotate(180deg) brightness(1.15);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin-left: auto;
+}
+.nav-links a {
+    position: relative;
+    display: block;
+    padding: 8px 0;
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 2px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+}
+.nav-links a:hover,
+.nav-links a[href="#hero"] { color: #fff; }
+.nav-links a:hover::after,
+.nav-links a[href="#hero"]::after { transform: scaleX(1); }
+
+nav > .cta-button { flex-shrink: 0; }
+
+/* Menu mobile */
+.hamburger {
+    display: none;
+    width: 44px; height: 44px;
+    margin-left: auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+    z-index: 1002;
+}
+.hamburger span {
+    display: block;
+    width: 20px; height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform .25s ease, opacity .2s ease;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: none;
+    padding: calc(var(--nav-h) + 24px) 24px 32px;
+    background: var(--bg);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+}
+.mobile-menu.active { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+.mobile-menu-content {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+.mobile-menu-heading {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+.mobile-menu-links { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 2px;
+    border-bottom: 1px solid var(--line);
+    color: #fff;
+    text-decoration: none;
+    font: 700 30px/1.1 var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+}
+.mobile-link::after { content: "→"; font-family: var(--sans); font-size: 18px; color: var(--muted); }
+.mobile-link.is-active { color: var(--accent); }
+.mobile-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius);
+    font: 600 16px/1 var(--sans);
+    text-decoration: none;
+}
+.mobile-menu-signature {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+}
+body.menu-open { overflow: hidden; }
+
+@media (max-width: 1120px) {
+    nav { padding: 0 20px; }
+    .nav-links, nav > .cta-button { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+    .logo { width: 150px; height: 46px; }
+    .logo-img { width: 237px; margin: -98px 0 0 -42px; }
+}
+
+/* ─── Hero ────────────────────────────────────────────────── */
+.hero {
+    position: relative;
+    height: clamp(440px, 80vh, 800px);
+    padding: 0;
+    overflow: hidden;
+    background: var(--bg);
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 42%;
+    background: linear-gradient(to top, var(--bg) 0%, rgba(9, 9, 11, 0) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+.hero-photo-wrap,
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    transform: none;
+    aspect-ratio: auto !important;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 0;
+}
+.hero-video { object-fit: cover; object-position: 50% 58%; }
+.hero-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+
+.hero-cta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    margin-top: -44px;
+    padding: 0 24px;
+}
+.hero-cta .cta-button { padding: 17px 34px; font-size: 15px; }
+
+@media (max-width: 720px) {
+    .hero { height: 56.25vw; min-height: 200px; }
+    .hero-cta { margin-top: -26px; }
+    .hero-cta .cta-button { padding: 15px 28px; }
+}
+
+/* ─── Sections : base commune ─────────────────────────────── */
+main > section { padding: 110px 40px; }
+
+main > section h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(36px, 4.4vw, 58px);
+    line-height: 1;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    text-align: left;
+    color: #fff;
+    margin: 0;
+}
+/* Numérotation des sections (décor CSS) */
+.intro-section, #palmares, #live, #gallery { counter-increment: sec; }
+main > section h2::before {
+    content: counter(sec, decimal-leading-zero);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font: 600 19px/1 var(--display);
+    letter-spacing: 0.06em;
+    color: var(--accent);
+}
+
+/* ─── Intro ───────────────────────────────────────────────── */
+.intro-section {
+    max-width: calc(var(--maxw) + 80px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(260px, 5fr) 7fr;
+    gap: 72px;
+    align-items: start;
+    padding-top: 120px;
+}
+.intro-section h2 { position: sticky; top: calc(var(--nav-h) + 40px); }
+.intro-body p {
+    max-width: 62ch;
+    margin-bottom: 1.3em;
+    color: var(--text-soft);
+    font-size: 17px;
+    line-height: 1.8;
+}
+.intro-body p:first-child { color: #ececf0; font-size: 21px; line-height: 1.65; }
+.intro-body strong { color: #fff; font-weight: 600; }
+.intro-body a {
+    color: #fff;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: color .2s ease;
+}
+.intro-body a:hover { color: var(--accent-hover); }
+
+/* ─── Palmarès ────────────────────────────────────────────── */
+#palmares .palmares-inner { max-width: var(--maxw); margin: 0 auto; }
+#palmares .palmares-intro {
+    margin: 22px 0 56px;
+    max-width: 60ch;
+    text-align: left;
+    color: var(--muted);
+    font-size: 16px;
+}
+#palmares .palmares-list { list-style: none; border-top: 1px solid var(--line-strong); }
+#palmares .palmares-row { border-bottom: 1px solid var(--line); }
+#palmares .palmares-link {
+    position: relative;
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    align-items: center;
+    gap: 28px;
+    padding: 26px 20px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color .2s ease;
+}
+#palmares .has-proof .palmares-link { grid-template-columns: 120px 1fr 168px auto; }
+#palmares .palmares-link:hover,
+#palmares .palmares-link:focus-visible { background: rgba(255, 255, 255, 0.03); }
+#palmares .palmares-row.is-win .palmares-link::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 14px; bottom: 14px;
+    width: 3px;
+    background: var(--accent);
+}
+#palmares .palmares-pos {
+    font: 700 54px/0.95 var(--display);
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+#palmares .palmares-row.is-win .palmares-pos { color: var(--accent); }
+#palmares .palmares-pos small {
+    display: block;
+    margin-top: 8px;
+    font: 500 12px/1.3 var(--sans);
+    color: var(--muted);
+}
+#palmares .palmares-event {
+    display: block;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: #fff;
+}
+#palmares .palmares-detail {
+    display: block;
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 70ch;
+}
+#palmares .palmares-proof {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+}
+#palmares .palmares-thumb {
+    width: 168px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    filter: saturate(0.92);
+    transition: filter .25s ease, border-color .25s ease;
+}
+#palmares .palmares-link:hover .palmares-thumb { filter: none; border-color: var(--line-strong); }
+#palmares .palmares-date {
+    font-size: 14px;
+    color: var(--muted);
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+#palmares .palmares-team {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+#palmares .palmares-team a {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+#palmares .palmares-team a:hover { color: var(--accent-hover); }
+
+/* ─── Live ────────────────────────────────────────────────── */
+#live > * { max-width: var(--maxw); margin-left: auto; margin-right: auto; }
+#live .live-status {
+    margin-top: 22px;
+    margin-bottom: 40px;
+    color: var(--muted);
+    font-size: 16px;
+}
+#live .live-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+#live .live-frame iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: 0;
+}
+#live .live-actions { margin-top: 24px; }
+#live .twitch-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 13px 22px;
+    background: #9146ff;
+    color: #fff;
+    border-radius: var(--radius);
+    font: 600 14px/1 var(--sans);
+    text-decoration: none;
+    transition: background-color .2s ease;
+}
+#live .twitch-link:hover { background: #a566ff; }
+
+/* ─── Galerie ─────────────────────────────────────────────── */
+#gallery { max-width: calc(var(--maxw) + 80px); margin: 0 auto; padding-bottom: 80px; }
+#gallery h2 { margin-bottom: 48px; }
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.gallery-image-container {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: zoom-in;
+}
+.gallery-image-container img {
+    display: block;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.gallery-image-container:hover img { transform: scale(1.04); }
+.gallery-image-container::after {
+    content: "+";
+    position: absolute;
+    right: 12px; bottom: 12px;
+    width: 36px; height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 400 24px/1 var(--sans);
+    color: #fff;
+    background: rgba(9, 9, 11, 0.72);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .25s ease, transform .25s ease;
+}
+.gallery-image-container:hover::after { opacity: 1; transform: none; }
+
+/* Apparition au défilement (uniquement si le JS est actif) */
+body.loaded .scroll-animate:not(.is-visible) { opacity: 0; transform: translateY(18px); }
+.scroll-animate { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.scroll-animate.delay-1 { transition-delay: .05s; }
+.scroll-animate.delay-2 { transition-delay: .15s; }
+.scroll-animate.delay-3 { transition-delay: .25s; }
+
+/* ─── Lightbox ────────────────────────────────────────────── */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 6, 8, 0.98);
+}
+.lightbox.active { display: flex; }
+.lightbox-content { position: relative; max-width: min(1400px, 90%); max-height: 88%; }
+.lightbox-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 88vh;
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: 4px;
+}
+.lightbox-close,
+.lightbox-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px; height: 46px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+.lightbox-close:hover,
+.lightbox-nav:hover { background: var(--accent); border-color: var(--accent); }
+.lightbox-close { position: absolute; top: 20px; right: 20px; font-size: 28px; line-height: 1; }
+.lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 20px; }
+.lightbox-prev { left: 24px; }
+.lightbox-next { right: 24px; }
+.lightbox-nav-mobile { display: none; }
+
+/* ─── Retour en haut ──────────────────────────────────────── */
+.back-to-top {
+    position: fixed;
+    right: 24px; bottom: 24px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px; height: 46px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .25s ease, transform .25s ease, background-color .2s ease, border-color .2s ease;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: none; }
+.back-to-top:hover { background: var(--accent); border-color: var(--accent); }
+
+/* ─── Pied de page ────────────────────────────────────────── */
+footer {
+    max-width: calc(var(--maxw) + 80px);
+    margin: 0 auto;
+    padding: 40px 40px 64px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 40px;
+    row-gap: 4px;
+    align-items: center;
+}
+footer p { grid-column: 1; color: var(--muted); font-size: 14px; }
+footer p:first-child { color: var(--text-soft); }
+.social-links { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 10px; flex-wrap: wrap; }
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    transition: color .2s ease, border-color .2s ease;
+}
+.social-links a:hover { color: #fff; border-color: var(--accent); }
+
+/* ─── Tablette & mobile ───────────────────────────────────── */
+@media (max-width: 960px) {
+    main > section { padding: 80px 28px; }
+    .intro-section { grid-template-columns: 1fr; gap: 28px; padding-top: 80px; }
+    .intro-section h2 { position: static; }
+    #palmares .palmares-link,
+    #palmares .has-proof .palmares-link { grid-template-columns: 90px 1fr; gap: 20px; padding: 22px 16px; }
+    #palmares .palmares-thumb { grid-column: 2; width: 100%; max-width: 300px; }
+    #palmares .palmares-date { grid-column: 2; text-align: left; margin-top: -8px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid .gallery-image-container:first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 720px) {
+    main > section { padding: 64px 20px; }
+    .intro-section { padding-top: 64px; }
+    .intro-body p:first-child { font-size: 19px; }
+    #palmares .palmares-intro { margin-bottom: 36px; }
+    #palmares .palmares-link,
+    #palmares .has-proof .palmares-link { grid-template-columns: 64px 1fr; gap: 14px; padding: 20px 4px 20px 14px; }
+    #palmares .palmares-pos { font-size: 40px; }
+    #palmares .palmares-event { font-size: 17px; }
+    #palmares .palmares-row.is-win .palmares-link::before { top: 12px; bottom: 12px; }
+    #live .live-status { margin-bottom: 28px; }
+    #gallery h2 { margin-bottom: 32px; }
+    .gallery-grid { grid-template-columns: 1fr; gap: 12px; }
+    footer { grid-template-columns: 1fr; padding: 44px 20px 56px; row-gap: 6px; }
+    .social-links { grid-column: 1; grid-row: auto; margin-top: 18px; }
+    .back-to-top { right: 16px; bottom: 16px; }
+
+    /* Lightbox mobile : photo + boutons dessous */
+    .lightbox { flex-direction: column; gap: 20px; padding: 64px 12px 24px; }
+    .lightbox-content { max-width: 100%; max-height: 70vh; }
+    .lightbox-content img { max-height: 70vh; }
+    .lightbox-prev, .lightbox-next { display: none; }
+    .lightbox-nav-mobile { display: flex; gap: 16px; justify-content: center; flex-shrink: 0; }
+    .lightbox-nav-mobile .lightbox-nav { position: static; transform: none; }
+    .lightbox-close { top: 12px; right: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .mobile-menu,
-    .hamburger span,
-    .mobile-menu-links .mobile-link {
-        transition: none !important;
-    }
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    body.loaded .scroll-animate:not(.is-visible) { opacity: 1; transform: none; }
 }
-</style>
 
-
-<style id="simtek-palmares">
-    #palmares {
-        padding: 80px 60px;
-        background: #000000;
-    }
-    #palmares .palmares-inner {
-        max-width: 960px;
-        margin: 0 auto;
-    }
-    #palmares h2 {
-        text-align: center;
-        font-size: 48px;
-        margin-bottom: 10px;
-    }
-    #palmares .palmares-intro {
-        text-align: center;
-        color: #b0b0d0;
-        font-size: 16px;
-        margin-bottom: 40px;
-    }
-    #palmares .palmares-list {
-        list-style: none;
-        border-top: 1px solid rgba(255, 26, 117, 0.25);
-    }
-    #palmares .palmares-row {
-        border-bottom: 1px solid rgba(255, 26, 117, 0.25);
-    }
-    #palmares .palmares-link {
-        display: grid;
-        grid-template-columns: 96px 1fr auto;
-        align-items: center;
-        gap: 24px;
-        padding: 20px 12px;
-        color: #ffffff;
-        text-decoration: none;
-    }
-    #palmares .palmares-link:hover .palmares-event,
-    #palmares .palmares-link:focus-visible .palmares-event {
-        color: #ff1a75;
-    }
-    #palmares .palmares-link:focus-visible {
-        outline: 2px solid #00d4ff;
-        outline-offset: 2px;
-    }
-    #palmares .palmares-pos {
-        font-size: 40px;
-        font-weight: 800;
-        line-height: 1;
-        color: #ffffff;
-        font-variant-numeric: tabular-nums;
-    }
-    #palmares .palmares-pos small {
-        display: block;
-        margin-top: 6px;
-        font-size: 13px;
-        font-weight: 600;
-        color: #00d4ff;
-    }
-    #palmares .palmares-row.is-win .palmares-pos {
-        color: #ff1a75;
-    }
-    #palmares .palmares-event {
-        display: block;
-        font-size: 19px;
-        font-weight: 700;
-        transition: color 0.2s ease;
-    }
-    #palmares .palmares-detail {
-        display: block;
-        margin-top: 4px;
-        font-size: 15px;
-        color: #d1d1e9;
-    }
-    #palmares .palmares-date {
-        font-size: 14px;
-        color: #b0b0d0;
-        white-space: nowrap;
-    }
-    #palmares .has-proof .palmares-link {
-        grid-template-columns: 96px 1fr 132px auto;
-    }
-    #palmares .palmares-thumb {
-        width: 132px;
-        height: auto;
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
-        object-position: center 30%;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        transition: border-color 0.2s ease;
-    }
-    #palmares .palmares-link:hover .palmares-thumb,
-    #palmares .palmares-link:focus-visible .palmares-thumb {
-        border-color: #00d4ff;
-    }
-    #palmares .palmares-proof {
-        display: block;
-        margin-top: 6px;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-        color: #00d4ff;
-    }
-    #palmares .palmares-team {
-        margin-top: 32px;
-        text-align: center;
-        font-size: 16px;
-        line-height: 1.8;
-        color: #d1d1e9;
-    }
-    #palmares .palmares-team a {
-        color: #00d4ff;
-        font-weight: 600;
-    }
-    @media (max-width: 768px) {
-        #palmares {
-            padding: 40px 20px;
-        }
-        #palmares .palmares-link {
-            grid-template-columns: 64px 1fr;
-            gap: 16px;
-            padding: 18px 4px;
-        }
-        #palmares .palmares-pos {
-            font-size: 30px;
-        }
-        #palmares .palmares-date {
-            grid-column: 2;
-            margin-top: -8px;
-        }
-        #palmares .has-proof .palmares-link {
-            grid-template-columns: 64px 1fr;
-        }
-        #palmares .palmares-thumb {
-            grid-column: 2;
-            width: 100%;
-            max-width: 280px;
-        }
-        #palmares .palmares-event {
-            font-size: 17px;
-        }
-    }
-    @media (prefers-reduced-motion: reduce) {
-        #palmares .palmares-event {
-            transition: none;
-        }
-    }
-</style>
+    </style>
 </head>
 <body>
 
     <nav>
         <div class="logo">
-            <img src="Logo_SIMTEK.webp" alt="Simtek Performance Logo" class="logo-img" width="160" height="80">
+            <img src="Logo_SIMTEK.webp" alt="Simtek Performance Logo" class="logo-img" width="600" height="600">
         </div>
         <ul class="nav-links">
             <li><a href="#hero">Accueil</a></li>
@@ -1440,16 +812,16 @@
         <h1 class="sr-only">SimTek Performance — Team Esport Simracing Professionnelle | Le Mans Ultimate France</h1>
     </section>
 
-    <div style="text-align:center; padding: 40px 20px 0;">
+    <div class="hero-cta">
         <a href="https://discord.gg/DKhEsaA4Z9" target="_blank" class="cta-button">Rejoindre l'équipe</a>
     </div>
 
     <section class="intro-section">
-        <h2 style="font-size: 2.5rem; color: #ff1a75; margin-bottom: 30px; text-align: center;">L'Excellence du Simracing en France</h2>
-        <div style="font-size: 1.1rem; line-height: 1.8; color: #d1d1e9;">
-            <p style="margin-bottom: 20px;"><strong>SimTek Performance</strong> est une équipe simracing française dédiée à la compétition virtuelle de haut niveau. Spécialisés dans les courses d'endurance sur <strong>Le Mans Ultimate</strong>, nos pilotes participent aux championnats les plus prestigieux du simracing mondial.</p>
-            <p style="margin-bottom: 20px;">Notre équipe esport recherche constamment de nouveaux talents. Que vous soyez pilote de Hypercar, LMP2, LMP3 ou LMGT3, nous offrons un environnement professionnel avec coaching et entraînements réguliers. <a href="pilot-recruitment" style="color:#ff1a75;font-weight:600;">Postuler maintenant →</a></p>
-            <p style="margin-bottom: 20px;">Retrouvez tous nos résultats de courses, guides et analyses sur notre <a href="blog" style="color:#00d4ff;font-weight:600;">page Actualités</a>. Découvrez également notre <a href="team" style="color:#00d4ff;font-weight:600;">équipe complète</a>.</p>
+        <h2>L'Excellence du Simracing en France</h2>
+        <div class="intro-body">
+            <p><strong>SimTek Performance</strong> est une équipe simracing française dédiée à la compétition virtuelle de haut niveau. Spécialisés dans les courses d'endurance sur <strong>Le Mans Ultimate</strong>, nos pilotes participent aux championnats les plus prestigieux du simracing mondial.</p>
+            <p>Notre équipe esport recherche constamment de nouveaux talents. Que vous soyez pilote de Hypercar, LMP2, LMP3 ou LMGT3, nous offrons un environnement professionnel avec coaching et entraînements réguliers. <a href="pilot-recruitment">Postuler maintenant →</a></p>
+            <p>Retrouvez tous nos résultats de courses, guides et analyses sur notre <a href="blog">page Actualités</a>. Découvrez également notre <a href="team">équipe complète</a>.</p>
         </div>
     </section>
 
@@ -1457,7 +829,7 @@
     <!-- SECTION PALMARÈS -->
     <section id="palmares" aria-labelledby="palmares-titre">
         <div class="palmares-inner">
-            <h2 id="palmares-titre">🏆 Palmarès 2026</h2>
+            <h2 id="palmares-titre"><span class="emoji" aria-hidden="true">🏆</span> Palmarès 2026</h2>
             <p class="palmares-intro">Nos résultats marquants de la saison. Chaque ligne renvoie au compte rendu complet.</p>
             <ul class="palmares-list">
                 <li class="palmares-row is-win has-proof">
@@ -1466,7 +838,7 @@
                         <span>
                             <span class="palmares-event">24 Heures du Mans</span>
                             <span class="palmares-detail">Victoire en Hypercar pour Clément, Bryan et Hugo en Porsche 963 : 398 tours, meilleur tour en 3:27.117.</span>
-                            <span class="palmares-proof">✔ Capture du jeu à l'appui · lire l'article</span>
+                            <span class="palmares-proof"><span class="emoji" aria-hidden="true">✔</span> Capture du jeu à l'appui · lire l'article</span>
                         </span>
                         <img class="palmares-thumb" src="preuve-24h-lemans-hypercar-p1.webp" alt="Capture in-game Le Mans Ultimate : SimTek Performance Hypercar a terminé 1er aux 24 Heures du Mans" width="1325" height="715" loading="lazy">
                         <span class="palmares-date">25 oct. 2026</span>
@@ -1478,7 +850,7 @@
                         <span>
                             <span class="palmares-event">24 Heures du Mans</span>
                             <span class="palmares-detail">Victoire en GT3 pour Florent, Thibault C., Maxime et Christophe en Porsche GT3 : 353 tours, meilleur tour en 3:55.813.</span>
-                            <span class="palmares-proof">✔ Capture du jeu à l'appui · lire l'article</span>
+                            <span class="palmares-proof"><span class="emoji" aria-hidden="true">✔</span> Capture du jeu à l'appui · lire l'article</span>
                         </span>
                         <img class="palmares-thumb" src="preuve-24h-lemans-gt3-p1.webp" alt="Capture in-game Le Mans Ultimate : SimTek Performance Elite a terminé 1er en GT3 aux 24 Heures du Mans" width="1260" height="723" loading="lazy">
                         <span class="palmares-date">25 oct. 2026</span>
@@ -1541,17 +913,15 @@
     </section>
 
 <!-- SECTION LIVE TWITCH -->
-<section id="live" style="padding: 80px 60px; background: #000000;">
-    <h2 style="text-align:center; font-size:48px; margin-bottom:10px;">
-        🔴 Live <span style="background:linear-gradient(135deg,#ff1a75,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">SimTek</span>
-    </h2>
-    <p id="live-status-text" style="text-align:center; color:#b0b0d0; margin-bottom:40px; font-size:16px;">Suivez nos courses en direct sur Twitch</p>
+<section id="live">
+    <h2><span class="emoji" aria-hidden="true">🔴</span> Live <span>SimTek</span></h2>
+    <p id="live-status-text" class="live-status">Suivez nos courses en direct sur Twitch</p>
 
-    <div id="twitch-live-wrapper" style="position:relative; max-width:960px; margin:0 auto; border-radius:15px; overflow:hidden; box-shadow:0 0 40px rgba(145,70,255,0.25); aspect-ratio:16/9; background:#111;">
-        <iframe id="twitch-live-player" title="SimTek Performance — Live Twitch" loading="lazy" allow="autoplay; fullscreen" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0;"></iframe>
+    <div id="twitch-live-wrapper" class="live-frame">
+        <iframe id="twitch-live-player" title="SimTek Performance — Live Twitch" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
-    <p style="text-align:center; margin-top:20px;">
-        <a href="https://www.twitch.tv/simtekperformance" target="_blank" rel="noopener" aria-label="Ouvrir la chaîne Twitch de SimTek Performance" style="display:inline-block; padding:12px 28px; background:#9146FF; color:#ffffff; border-radius:8px; font-weight:700; text-decoration:none;">Ouvrir sur Twitch</a>
+    <p class="live-actions">
+        <a class="twitch-link" href="https://www.twitch.tv/simtekperformance" target="_blank" rel="noopener" aria-label="Ouvrir la chaîne Twitch de SimTek Performance">Ouvrir sur Twitch</a>
     </p>
 </section>
 
@@ -1568,8 +938,8 @@
 })();
 </script>
 
-    <section id="gallery" style="padding: 80px 60px; background: #000000;">
-        <h2 style="text-align: center; font-size: 48px; margin-bottom: 40px;">📸 Galerie</h2>
+    <section id="gallery">
+        <h2><span class="emoji" aria-hidden="true">📸</span> Galerie</h2>
         <div class="gallery-grid">
             <div class="gallery-image-container scroll-animate scale-up delay-1" onclick="openLightbox(0)">
                 <img src="preuve-24h-lemans-hypercar-p1.webp" loading="lazy" alt="SimTek Performance Hypercar 1re aux 24 Heures du Mans sur Le Mans Ultimate, Porsche 963" width="1325" height="715">
