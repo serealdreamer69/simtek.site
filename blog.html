@@ -854,6 +854,22 @@ footer p:first-child { color: var(--text-soft); }
     .article-card-actions { border-top: 0; padding-top: 4px; }
     .article-card > .article-toggle { margin-top: 2px; }
 }
+
+/* Mobile v3 : photo plus grande, carte compacte (bouton sous le titre), pouce remplacé par un cœur discret */
+@media (max-width: 768px) {
+    .article-card { grid-template-columns: 158px minmax(0, 1fr); grid-template-areas: "img top" "img act" "full full"; align-items: start; }
+    .article-card > .article-cover { align-self: center; margin: 10px 0 10px 10px; width: calc(100% - 10px); }
+    .article-card > .article-card-top { padding: 12px 12px 0 12px; align-self: end; }
+    .article-card h2 { margin-bottom: 6px; }
+    .article-meta { margin-bottom: 8px; }
+    .article-card-actions { padding: 0 12px 12px; align-self: start; }
+    .article-card > .article-toggle { margin: 0 12px 12px; align-self: start; }
+    .article-card:has(> .article-no-cover) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "img" "top" "act" "full"; }
+    .article-card:has(> .article-no-cover) > .article-card-top { align-self: start; }
+}
+.like-btn .thumb .emoji { display: none !important; }
+.like-btn .thumb::before { content: "\2661"; font-size: 15px; }
+.like-btn.liked .thumb::before { content: "\2665"; }
 </style>
 </head>
 <body>
