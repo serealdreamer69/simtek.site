@@ -759,7 +759,28 @@ footer p:first-child { color: var(--text-soft); }
     body.loaded .scroll-animate:not(.is-visible) { opacity: 1; transform: none; }
 }
 
-    </style>
+    
+/* ─── Palmarès repliable sur mobile (le contenu reste dans la page) ─── */
+@media (max-width: 720px) {
+    #palmares.js-collapsible { padding-top: 56px; padding-bottom: 56px; }
+    #palmares.js-collapsible h2 {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+        padding: 18px 16px; margin: 0 -4px;
+        border: 1px solid var(--line-strong); border-radius: var(--radius);
+        font-size: 30px;
+    }
+    #palmares.js-collapsible h2::before { flex-basis: 100%; margin-bottom: 8px; }
+    #palmares.js-collapsible h2::after {
+        content: ""; width: 11px; height: 11px; margin-right: 4px;
+        border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+        transform: rotate(45deg) translateY(-3px); transition: transform .25s ease;
+    }
+    #palmares.js-collapsible.palmares-open h2::after { transform: rotate(-135deg) translateY(-3px); }
+    #palmares.js-collapsible:not(.palmares-open) .palmares-inner > :not(h2) { display: none; }
+    #palmares.js-collapsible.palmares-open .palmares-intro { margin-top: 24px; }
+}
+</style>
 </head>
 <body>
 
@@ -1178,5 +1199,37 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<script>
+/* Palmarès : repliable sur mobile uniquement */
+(function () {
+    var sec = document.getElementById('palmares');
+    var title = document.getElementById('palmares-titre');
+    if (!sec || !title) return;
+    var mq = window.matchMedia('(max-width: 720px)');
+    function toggle() {
+        var open = sec.classList.toggle('palmares-open');
+        title.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function onKey(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }
+    function apply() {
+        if (mq.matches) {
+            sec.classList.add('js-collapsible');
+            sec.classList.remove('palmares-open');
+            title.setAttribute('role', 'button');
+            title.setAttribute('tabindex', '0');
+            title.setAttribute('aria-expanded', 'false');
+        } else {
+            sec.classList.remove('js-collapsible', 'palmares-open');
+            title.removeAttribute('role');
+            title.removeAttribute('tabindex');
+            title.removeAttribute('aria-expanded');
+        }
+    }
+    title.addEventListener('click', function () { if (mq.matches) toggle(); });
+    title.addEventListener('keydown', function (e) { if (mq.matches) onKey(e); });
+    if (mq.addEventListener) mq.addEventListener('change', apply); else mq.addListener(apply);
+    apply();
+})();
+</script>
 </body>
 </html>
