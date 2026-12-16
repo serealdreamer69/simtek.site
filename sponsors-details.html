@@ -366,7 +366,11 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); width
 .partnership-container { max-width: none; margin: 0; }
 .partnership-content { max-width: none; padding: 0; background: none; border: 0; }
 .partnership-content > div[style*="text-align:center"] { text-align: left !important; margin-bottom: 28px !important; }
-.partnership-content > div[style*="text-align:center"] img { max-height: 64px !important; width: auto; }
+.partnership-content > div[style*="text-align:center"] img { max-height: none !important; height: auto; max-width: 100% !important; }
+/* Logos sponsors : même poids visuel */
+.partnership-content > div[style*="text-align:center"] img[src^="clemauto"] { width: 270px; }
+.partnership-content > div[style*="text-align:center"] img[src^="updesk"] { width: 250px; margin: -22px 0 -22px -15px; }
+.partnership-content > div[style*="text-align:center"] img[src^="vuesonic"] { width: 340px; }
 .partnership-content > p { max-width: 780px; margin-bottom: 36px; font-size: 17px; line-height: 1.7; color: var(--text-soft); text-align: left; }
 .partnership-content > p strong { color: #fff; }
 .partnership-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 36px; }
