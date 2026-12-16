@@ -446,6 +446,20 @@ body > section { padding: 88px max(40px, calc((100vw - var(--maxw)) / 2)); }
     .sponsors-logos { gap: 32px; }
 }
 
+/* Logos sponsors : même poids visuel (largeur utile ~260 px) */
+.sponsors-logos { gap: 40px 64px; align-items: center; }
+.sponsor-logo-item { display: flex; align-items: center; min-height: 48px; }
+.sponsor-logo-item img { height: auto !important; max-height: none !important; max-width: none; }
+.sponsor-logo-item img[src^="clemauto"] { width: 250px; }
+.sponsor-logo-item img[src^="updesk"] { width: 232px; margin: -20px 0 -20px -14px; }
+.sponsor-logo-item img[src^="vuesonic"] { width: 320px; }
+@media (max-width: 720px) {
+    .sponsors-logos { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .sponsor-logo-item img[src^="clemauto"] { width: 220px; }
+    .sponsor-logo-item img[src^="updesk"] { width: 210px; margin: -18px 0 -18px -12px; }
+    .sponsor-logo-item img[src^="vuesonic"] { width: 280px; }
+}
+
 /* ─── Pied de page ────────────────────────────────────────── */
 footer {
     max-width: calc(var(--maxw) + 80px);
