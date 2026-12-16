@@ -426,7 +426,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); width
 .person-specs { display: block !important; }
 .pilot-card-quote { display: flex; align-items: center; justify-content: center; min-height: 62px; padding: 10px 6px 6px; text-align: center; font-size: 13.5px; font-style: italic; line-height: 1.5; color: var(--text-soft); }
 .pilot-card-quote::before, .pilot-card-quote::after { font: 700 24px/1 var(--display); font-style: normal; color: var(--tc); opacity: 1; }
-.pilot-card-quote.is-empty { min-height: 14px; }
+.pilot-card-quote.is-empty { min-height: 62px; }
 .pilot-card-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 6px; }
 .pilot-card-meta-item { min-width: 0; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
 .pilot-card-meta-label { display: block; margin-bottom: 3px; font: 600 9px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -545,6 +545,9 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); width
     .pilot-popup-grid { grid-template-columns: 1fr; }
 }
 .pilot-popup-badge { background: rgba(9, 9, 11, .88) !important; }
+
+/* Alignement : même hauteur d'en-tête pour toutes les cartes (PC) */
+@media (min-width: 769px) { .directors-grid .person-header-inline { min-height: 219px; } }
 
 /* ─── Pied de page ────────────────────────────────────────── */
 footer {
