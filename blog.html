@@ -880,6 +880,22 @@ footer p:first-child { color: var(--text-soft); }
     .article-card:has(> .article-no-cover) { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+/* Mobile v6 : photo en haut, pleine largeur du cadre ; catégorie, titre, date et bouton en dessous */
+@media (max-width: 768px) {
+    .article-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "img" "top" "act" "full"; overflow: hidden; }
+    .article-card > .article-cover { width: 100%; height: auto; margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; object-fit: contain; align-self: start; }
+    .article-card > .article-card-top { padding: 14px 16px 0; align-self: start; }
+    .article-card h2 { font-size: 17px; -webkit-line-clamp: 5 !important; line-clamp: 5 !important; }
+    .article-card-actions { padding: 0 16px 16px; }
+    .article-card > .article-toggle { margin: 0 16px 16px; }
+}
+
+/* Mobile : bouton « Lire l'article » centré dans la carte */
+@media (max-width: 768px) {
+    .article-card-actions { display: flex; justify-content: center; }
+    .article-card > .article-toggle { justify-self: center; }
+}
 </style>
 </head>
 <body>
