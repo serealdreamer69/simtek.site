@@ -394,6 +394,11 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); width
     .partnership-cta { padding: 20px; }
 }
 
+/* Logo SimTek dans le titre */
+.hero-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
+.hero-logo { display: block; height: clamp(46px, 6.6vw, 86px); width: auto; }
+@media (max-width: 720px) { .hero-logo { height: 52px; } }
+
 /* ─── Pied de page ────────────────────────────────────────── */
 footer {
     max-width: calc(var(--maxw) + 80px);
@@ -481,45 +486,44 @@ footer p:first-child { color: var(--text-soft); }
 
     <section class="hero">
         <h1 class="sr-only">Nos Sponsors &amp; Partenaires — SimTek Performance, Team Esport Simracing LMU</h1>
-        <div class="hero-title"><span style="color:#ffffff;display:inline">LES PARTENAIRES </span><span style="background:linear-gradient(135deg,#ff1a75 0%,#00d4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block">SIMTEK</span></div>
+        <div class="hero-title"><span style="color:#ffffff;display:inline">LES PARTENAIRES </span><span class="sr-only">SIMTEK</span><img class="hero-logo" src="simtek-logo-clair.webp" alt="" aria-hidden="true" width="519" height="171"></div>
     </section>
 
-    <!-- VueSonic Partnership Section -->
-    <section id="vuesonic" class="partnership">
+    <!-- ClemAuto Partnership Section -->
+    <section id="clemauto" class="partnership">
         <div class="partnership-container">
             <div class="partnership-content">
                 <div style="text-align:center; margin-bottom: 30px;">
-                    <img src="vuesonic-logo.webp" alt="VueSonic" style="max-height: 100px; max-width: 100%; object-fit: contain;" width="200" height="80">
+                    <img src="clemauto-logo.webp" alt="ClemAuto" style="max-height: 64px; max-width: 100%; object-fit: contain;" width="376" height="64">
                 </div>
-                
-                <p>Simtek Performance est honorée de collaborer avec <strong>vuesonicshop</strong>, spécialiste des solutions innovantes pour l’entretien des lentilles de contact utilisant des technologies soniques avancées. Cette collaboration s’appuie sur des valeurs communes de performance, d’efficacité et d’innovation au service de résultats concrets.
-Grâce à l’approche technologique de VueSonicShop.com, qui met à disposition des appareils de nettoyage de lentilles recommandés par des professionnels de la vision et conçus pour maximiser confort et clarté visuelle, SimTek Performance renforce sa capacité à s’entourer de partenaires qui partagent l’exigence de solutions hautement performantes. </p>
+
+                <p>Simtek Performance est heureuse d'accueillir <strong>ClemAuto</strong>, garage automobile situé au Mesnil-Esnard, en Seine-Maritime. Entretien, réparation, diagnostic, mécanique lourde, achat et vente de véhicules : ClemAuto partage avec notre écurie le goût du travail bien fait, de la <strong>transparence</strong> et de la <strong>passion</strong> du métier.</p>
 
                 <div class="partnership-details">
                     <div class="partnership-point">
-                        <h3> Vision Cristalline</h3>
-                        <p>Dans le SimRacing, chaque milliseconde compte. Nos pilotes passent des heures devant leurs écrans lors des courses d'endurance. Grâce à VueSonic, ils bénéficient de lentilles parfaitement nettoyées pour une vision nette et sans fatigue, même après 24 heures de compétition.</p>
+                        <h3> Mécanique et Diagnostic</h3>
+                        <p>De l'entretien régulier aux réparations plus complexes, en passant par le diagnostic et la mécanique lourde, ClemAuto prend en charge la mécanique de votre véhicule avec des outils modernes et des mécaniciens expérimentés.</p>
                     </div>
 
                     <div class="partnership-point">
-                        <h3> Performance Sans Compromis</h3>
-                        <p>Une vision floue = des réflexes ralentis. VueSonic garantit à nos pilotes des lentilles impeccables grâce à sa technologie de vibration sonique 3D, éliminant 90% des dépôts de protéines. Zéro irritation, zéro distraction : juste la concentration absolue sur la piste.</p>
+                        <h3> Achat et Vente de Véhicules</h3>
+                        <p>Neufs ou d'occasion, un large choix de véhicules adaptés à tous les budgets, avec des transactions transparentes et sécurisées et des conseils d'experts à chaque étape.</p>
                     </div>
 
                     <div class="partnership-point">
-                        <h3> Partenaires du Bien-Êtrey</h3>
-                        <p>VueSonic comprend les exigences des gamers et simracers professionnels. Leur engagement pour la santé oculaire s'aligne parfaitement avec notre philosophie : prendre soin de nos pilotes pour qu'ils puissent donner le meilleur d'eux-mêmes en course.</p>
+                        <h3> Une Expérience Solide</h3>
+                        <p>10 ans d'expérience en mécanique, dont 5 ans d'activité : ClemAuto a gagné la confiance de sa clientèle principalement par le bouche-à-oreille.</p>
                     </div>
 
                     <div class="partnership-point">
-                        <h3> Innovation & Excellence</h3>
-                        <p>Ensemble, Simtek Performance et VueSonic repoussent les limites. Des appareils approuvés FDA aux dernières innovations en matière d'hygiène oculaire, nous investissons dans le confort et la performance de nos athlètes esport.</p>
+                        <h3> Des Valeurs Communes</h3>
+                        <p>Grande expertise, totale transparence, service honnête, éthique de travail et passion pour le métier : des valeurs qui font écho à l'état d'esprit de Simtek Performance.</p>
                     </div>
                 </div>
 
                 <div class="partnership-cta">
-                    <p><strong>VueSonic</strong> : Le partenaire visuel officiel de Simtek Performance</p>
-                    <a href="https://vuesonicshop.com" target="_blank" class="partner-button">Visiter Vuesonicshop.com</a>
+                    <p><strong>ClemAuto</strong> : Le garage partenaire de Simtek Performance</p>
+                    <a href="https://www.clemauto.fr" target="_blank" rel="noopener" class="partner-button">Visiter clemauto.fr</a>
                 </div>
             </div>
         </div>
@@ -565,41 +569,42 @@ Grâce à l’approche technologique de VueSonicShop.com, qui met à disposition
         </div>
     </section>
 
-    <!-- ClemAuto Partnership Section -->
-    <section id="clemauto" class="partnership">
+    <!-- VueSonic Partnership Section -->
+    <section id="vuesonic" class="partnership">
         <div class="partnership-container">
             <div class="partnership-content">
                 <div style="text-align:center; margin-bottom: 30px;">
-                    <span style="font-size: 44px; font-weight: 900; letter-spacing: 2px; color: #ffffff;">CLEM<span style="color:#ff1a75;">AUTO</span></span>
+                    <img src="vuesonicshop-logo.webp" alt="VueSonic" style="max-height: 100px; max-width: 100%; object-fit: contain;" width="919" height="59">
                 </div>
-
-                <p>Simtek Performance est heureuse d'accueillir <strong>ClemAuto</strong>, garage automobile situé au Mesnil-Esnard, en Seine-Maritime. Entretien, réparation, diagnostic, mécanique lourde, achat et vente de véhicules : ClemAuto partage avec notre écurie le goût du travail bien fait, de la <strong>transparence</strong> et de la <strong>passion</strong> du métier.</p>
+                
+                <p>Simtek Performance est honorée de collaborer avec <strong>vuesonicshop</strong>, spécialiste des solutions innovantes pour l’entretien des lentilles de contact utilisant des technologies soniques avancées. Cette collaboration s’appuie sur des valeurs communes de performance, d’efficacité et d’innovation au service de résultats concrets.
+Grâce à l’approche technologique de VueSonicShop.com, qui met à disposition des appareils de nettoyage de lentilles recommandés par des professionnels de la vision et conçus pour maximiser confort et clarté visuelle, SimTek Performance renforce sa capacité à s’entourer de partenaires qui partagent l’exigence de solutions hautement performantes. </p>
 
                 <div class="partnership-details">
                     <div class="partnership-point">
-                        <h3> Mécanique et Diagnostic</h3>
-                        <p>De l'entretien régulier aux réparations plus complexes, en passant par le diagnostic et la mécanique lourde, ClemAuto prend en charge la mécanique de votre véhicule avec des outils modernes et des mécaniciens expérimentés.</p>
+                        <h3> Vision Cristalline</h3>
+                        <p>Dans le SimRacing, chaque milliseconde compte. Nos pilotes passent des heures devant leurs écrans lors des courses d'endurance. Grâce à VueSonic, ils bénéficient de lentilles parfaitement nettoyées pour une vision nette et sans fatigue, même après 24 heures de compétition.</p>
                     </div>
 
                     <div class="partnership-point">
-                        <h3> Achat et Vente de Véhicules</h3>
-                        <p>Neufs ou d'occasion, un large choix de véhicules adaptés à tous les budgets, avec des transactions transparentes et sécurisées et des conseils d'experts à chaque étape.</p>
+                        <h3> Performance Sans Compromis</h3>
+                        <p>Une vision floue = des réflexes ralentis. VueSonic garantit à nos pilotes des lentilles impeccables grâce à sa technologie de vibration sonique 3D, éliminant 90% des dépôts de protéines. Zéro irritation, zéro distraction : juste la concentration absolue sur la piste.</p>
                     </div>
 
                     <div class="partnership-point">
-                        <h3> Une Expérience Solide</h3>
-                        <p>10 ans d'expérience en mécanique, dont 5 ans d'activité : ClemAuto a gagné la confiance de sa clientèle principalement par le bouche-à-oreille.</p>
+                        <h3> Partenaires du Bien-Êtrey</h3>
+                        <p>VueSonic comprend les exigences des gamers et simracers professionnels. Leur engagement pour la santé oculaire s'aligne parfaitement avec notre philosophie : prendre soin de nos pilotes pour qu'ils puissent donner le meilleur d'eux-mêmes en course.</p>
                     </div>
 
                     <div class="partnership-point">
-                        <h3> Des Valeurs Communes</h3>
-                        <p>Grande expertise, totale transparence, service honnête, éthique de travail et passion pour le métier : des valeurs qui font écho à l'état d'esprit de Simtek Performance.</p>
+                        <h3> Innovation & Excellence</h3>
+                        <p>Ensemble, Simtek Performance et VueSonic repoussent les limites. Des appareils approuvés FDA aux dernières innovations en matière d'hygiène oculaire, nous investissons dans le confort et la performance de nos athlètes esport.</p>
                     </div>
                 </div>
 
                 <div class="partnership-cta">
-                    <p><strong>ClemAuto</strong> : Le garage partenaire de Simtek Performance</p>
-                    <a href="https://www.clemauto.fr" target="_blank" rel="noopener" class="partner-button">Visiter clemauto.fr</a>
+                    <p><strong>VueSonic</strong> : Le partenaire visuel officiel de Simtek Performance</p>
+                    <a href="https://vuesonicshop.com" target="_blank" class="partner-button">Visiter Vuesonicshop.com</a>
                 </div>
             </div>
         </div>
