@@ -901,14 +901,22 @@ footer p:first-child { color: var(--text-soft); }
 </head>
 <body>
 
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="/">Accueil</a>
-        <a href="team">Notre Équipe</a>
-        <a href="our-setups">Nos Setups</a>
-        <a href="blog" style="color:#ff1a75;">Actualités</a>
-        <a href="pilot-recruitment">Rejoins Nous</a>
-        <a href="become-partner">Devenir Partenaire</a>
-        <a href="https://discord.gg/DKhEsaA4Z9" target="_blank" class="cta-button" style="margin-top:10px;">Nous Contacter</a>
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-heading">Navigation</div>
+            <div class="mobile-menu-links">
+                <a href="/" class="mobile-link">Accueil</a>
+                <a href="/planning" class="mobile-link">Planning</a>
+                <a href="/team" class="mobile-link">Notre équipe</a>
+                <a href="/blog" class="mobile-link is-active" aria-current="page">Actualités</a>
+                <a href="/our-setups" class="mobile-link">Nos setups</a>
+                <a href="/sponsors-details" class="mobile-link">Nos sponsors</a>
+                <a href="/pilot-recruitment" class="mobile-link">Rejoins-nous</a>
+                <a href="/become-partner" class="mobile-link">Devenir partenaire</a>
+            </div>
+            <a href="https://discord.gg/DKhEsaA4Z9" target="_blank" rel="noopener" class="mobile-cta">Nous contacter</a>
+            <div class="mobile-menu-signature">SIMTEK PERFORMANCE</div>
+        </div>
     </div>
 
     <nav>
@@ -2740,6 +2748,21 @@ footer p:first-child { color: var(--text-soft); }
             hamburger.classList.toggle('active');
             mobileMenu.classList.toggle('active');
         });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+        let lastScrollForMenu = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (Math.abs(currentScroll - lastScrollForMenu) > 10 && mobileMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            }
+            lastScrollForMenu = currentScroll;
+        });
 
         // ── Boutons de partage ──────────────────────────────────────────
         function initShareButtons() {
@@ -2983,6 +3006,38 @@ footer p:first-child { color: var(--text-soft); }
         inner.appendChild(b);
     });
 })();
+</script>
+<script id="simtek-mobile-menu-accessibility">
+document.addEventListener('DOMContentLoaded', function () {
+    const menu = document.getElementById('mobileMenu');
+    const button = document.getElementById('hamburger');
+    if (!menu || !button) return;
+
+    const syncMenuState = function () {
+        const open = menu.classList.contains('active');
+        menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.classList.toggle('menu-open', open);
+    };
+
+    button.addEventListener('click', function () {
+        requestAnimationFrame(syncMenuState);
+    });
+
+    menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            menu.classList.remove('active');
+            button.classList.remove('active');
+            syncMenuState();
+        });
+    });
+
+    new MutationObserver(syncMenuState).observe(menu, {
+        attributes: true,
+        attributeFilter: ['class']
+    });
+    syncMenuState();
+});
 </script>
 </body>
 </html>
