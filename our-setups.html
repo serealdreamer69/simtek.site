@@ -381,6 +381,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 select option { background: var(--surface); color: #fff; }
 input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; }
 
+/* Logo SimTek dans les titres */
+.hero-logo { display: inline-block; height: .95em; width: auto; margin-left: .18em; vertical-align: -.12em; }
+
 
 /* ═══ SETUPS ═══════════════════════════════════════════════ */
 .hero { padding: 72px max(40px, calc((100vw - var(--maxw)) / 2)) 24px; text-align: left; background: var(--bg); }
@@ -543,7 +546,7 @@ footer p:first-child { color: var(--text-soft); }
 
 <section class="hero">
     <h1 class="sr-only">Nos Setups Simracing — Configurations Team Esport LMU | SimTek Performance</h1>
-    <div class="hero-title"><span style="color:#ffffff;display:inline">NOS SETUPS CHEZ </span><span style="background:linear-gradient(135deg,#ff1a75 0%,#00d4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block">SIMTEK</span></div>
+    <div class="hero-title"><span style="color:#ffffff;display:inline">NOS SETUPS CHEZ </span><span class="sr-only">SIMTEK</span><img class="hero-logo" src="simtek-logo-clair.webp" alt="" aria-hidden="true" width="519" height="171"></div>
 </section>
 
 <!-- ── Desktop Cards ── -->

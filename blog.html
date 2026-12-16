@@ -602,6 +602,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 select option { background: var(--surface); color: #fff; }
 input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; }
 
+/* Logo SimTek dans les titres */
+.hero-logo { display: inline-block; height: .95em; width: auto; margin-left: .18em; vertical-align: -.12em; }
+
 
 /* ═══ ACTUALITÉS ═══════════════════════════════════════════ */
 .blog-hero { padding: 72px max(40px, calc((100vw - var(--maxw)) / 2)) 40px; text-align: left; background: var(--bg); border: 0; }
@@ -737,6 +740,8 @@ nav > .cta-button { padding: 11px 16px; font-size: 13px; white-space: nowrap; }
     .logo { width: 150px; height: 46px; }
     .logo-img { width: 237px; margin: -98px 0 0 -42px; }
 }
+.blog-hero-title .hero-logo { height: clamp(46px, 6.6vw, 86px); margin: 0; vertical-align: middle; align-self: center; }
+@media (max-width: 768px) { .blog-hero-title .hero-logo { height: 46px; } }
 
 /* ─── Pied de page ────────────────────────────────────────── */
 footer {
@@ -813,7 +818,7 @@ footer p:first-child { color: var(--text-soft); }
 
     <div class="blog-hero">
         <h1 class="sr-only">Actualités SimTek Performance — Résultats de courses, guides simracing et analyses championnats LMU</h1>
-        <div class="blog-hero-title"><span style="color:#ffffff;-webkit-text-fill-color:#ffffff;background:none;display:inline-block;font-weight:900;">LES ACTUS</span><span style="display:inline-block;width:18px;"></span><span style="background:linear-gradient(135deg,#ff1a75 0%,#00d4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block;font-weight:900;">SIMTEK</span></div>
+        <div class="blog-hero-title"><span style="color:#ffffff;-webkit-text-fill-color:#ffffff;background:none;display:inline-block;font-weight:900;">LES ACTUS</span><span style="display:inline-block;width:18px;"></span><span class="sr-only">SIMTEK</span><img class="hero-logo" src="simtek-logo-clair.webp" alt="" aria-hidden="true" width="519" height="171"></div>
         <p>Résultats de courses, guides simracing et analyses championnats</p>
     </div>
 
