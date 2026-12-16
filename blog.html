@@ -870,6 +870,16 @@ footer p:first-child { color: var(--text-soft); }
 .like-btn .thumb .emoji { display: none !important; }
 .like-btn .thumb::before { content: "\2661"; font-size: 15px; }
 .like-btn.liked .thumb::before { content: "\2665"; }
+
+/* Mobile v4 : photo pleine largeur de sa colonne, collée au bord de la carte */
+@media (max-width: 768px) {
+    .article-card { grid-template-columns: 196px minmax(0, 1fr); overflow: hidden; }
+    .article-card > .article-cover { margin: 0; width: 100%; border: 0; border-radius: 0; align-self: center; border-right: 1px solid var(--line); }
+    .article-card > .article-card-top { padding: 12px 12px 0 12px; }
+    .article-card h2 { font-size: 15px; -webkit-line-clamp: 6 !important; line-clamp: 6 !important; }
+    .article-card:has(> .article-no-cover) { grid-template-columns: minmax(0, 1fr); }
+}
+
 </style>
 </head>
 <body>
