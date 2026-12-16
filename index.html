@@ -31,7 +31,7 @@
     <!-- Favicons -->
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon_16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon_32.png">
-    <link rel="apple-touch-icon" sizes="192x192" href="/favicon_192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon_512.png">
     
     <link rel="dns-prefetch" href="https://player.twitch.tv">
@@ -66,7 +66,7 @@
     
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon_512.png">
-    <link rel="apple-touch-icon" href="/favicon_512.png">
+    
 
 
 
@@ -1262,6 +1262,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (mq.addEventListener) mq.addEventListener('change', apply); else mq.addListener(apply);
     apply();
 })();
+</script>
+<script>
+document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var menu = document.getElementById('mobileMenu'), burger = document.getElementById('hamburger');
+    if (menu && burger && menu.classList.contains('active')) burger.click();
+});
 </script>
 </body>
 </html>

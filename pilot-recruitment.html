@@ -857,5 +857,32 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+
+<!-- Confort de navigation : retour en haut + fermeture au clavier -->
+<style>
+.sk-top{position:fixed;right:24px;bottom:24px;z-index:900;display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;background:#17171b;border:1px solid rgba(255,255,255,.18);border-radius:6px;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s,background .2s ease,border-color .2s ease}
+.sk-top.visible{opacity:1;visibility:visible;transform:none}
+.sk-top:hover,.sk-top:focus-visible{background:#ff1a75;border-color:#ff1a75;outline:none}
+@media (max-width:768px){.sk-top{right:16px;bottom:16px}}
+@media (prefers-reduced-motion:reduce){.sk-top{transition:none}}
+</style>
+<script>
+(function () {
+    try {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'sk-top'; b.setAttribute('aria-label', 'Retour en haut de la page');
+        b.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>';
+        b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        document.body.appendChild(b);
+        function upd() { b.classList.toggle('visible', (window.pageYOffset || document.documentElement.scrollTop) > 700); }
+        window.addEventListener('scroll', upd, { passive: true }); upd();
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            var menu = document.getElementById('mobileMenu'), burger = document.getElementById('hamburger');
+            if (menu && burger && menu.classList.contains('active')) { burger.click(); }
+        });
+    } catch (err) {}
+})();
+</script>
 </body>
 </html>
