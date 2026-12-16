@@ -277,164 +277,507 @@
 
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #000000; color: #fff; line-height: 1.6; min-height: 100vh; overflow-x: hidden; overflow-wrap: break-word; word-wrap: break-word; }
-        html { overflow-x: hidden; max-width: 100%; }
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; background: rgba(0,0,0,0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,26,117,0.2); }
-        .logo-img { height: 80px; width: auto; object-fit: contain; }
-        .nav-links { display: flex; gap: 26px; list-style: none; }
-        .nav-links a { color: #fff; text-decoration: none; font-size: 16px; font-weight: 500; text-transform: uppercase; transition: color 0.3s; position: relative; }
-        .nav-links a:hover, .nav-links a.active { color: #ff1a75; }
-        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(135deg, #ff1a75, #00d4ff); transition: width 0.3s; }
-        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-        .cta-button { background: linear-gradient(135deg, #ff1a75, #ff5da8); color: white; border: none; padding: 12px 28px; border-radius: 50px; font-size: 16px; font-weight: 600; cursor: pointer; text-transform: uppercase; transition: all 0.3s; box-shadow: 0 4px 15px rgba(255,26,117,0.4); text-decoration: none; display: inline-block; }
-        .cta-button:hover { transform: translateY(-2px); }
-        .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; }
-        .hamburger span { width: 30px; height: 3px; background: #ff1a75; border-radius: 3px; transition: all 0.3s; }
-        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(9px,9px); }
-        .hamburger.active span:nth-child(2) { opacity: 0; }
-        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(9px,-9px); }
-        .mobile-menu { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.98); backdrop-filter: blur(20px); z-index: 999; flex-direction: column; justify-content: center; align-items: center; gap: 28px; }
-        .mobile-menu.active { display: flex; }
-        .mobile-menu a { color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; text-transform: uppercase; }
-        .mobile-menu a:hover { color: #ff1a75; }
-        .blog-hero { padding: 70px 60px 50px; text-align: center; border-bottom: 1px solid rgba(255,26,117,0.15); position: relative; overflow: hidden; }
-        .blog-hero::before { content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 0%, rgba(255,26,117,0.15) 0%, transparent 70%);pointer-events:none;z-index:0 }
-        .blog-hero-title span { font-size: clamp(36px,6vw,68px) !important; }
-        .blog-hero h1 { font-size: 52px; font-weight: 900; background: linear-gradient(135deg, #ff1a75, #00d4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; }
-        .blog-hero p { font-size: 17px; color: #b0b0d0; }
-        .blog-hero-title { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-        .blog-hero-title span { font-size: 52px; font-weight: 900; background: linear-gradient(135deg, #ff1a75, #00d4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
-        .blog-hero-logo { height: 400px; width: auto; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255,26,117,0.3)); }
-        .articles-section { padding: 60px; max-width: 1300px; margin: 0 auto; }
-        .articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 30px; align-items: start; }
-        .article-card { background: linear-gradient(135deg, rgba(10,10,10,0.9), rgba(0,0,0,0.9)); border: 1px solid rgba(255,26,117,0.2); border-radius: 20px; transition: all 0.3s; display: flex; flex-direction: column; align-self: start; min-width: 0; max-width: 100%; }
-        .article-card:hover { transform: translateY(-6px); border-color: rgba(255,26,117,0.5); box-shadow: 0 20px 40px rgba(255,26,117,0.2); }
-        .article-card-top { padding: 28px 28px 0; }
-        .article-cover { width: 100%; height: 200px; min-height: 200px; max-height: 200px; object-fit: cover; object-position: center top; display: block; }
-        .article-no-cover { width: 100%; height: 8px; display: block; background: linear-gradient(90deg, rgba(255,26,117,0.15), transparent); }
-        .article-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 50px; margin-bottom: 16px; }
-        .tag-resultat { background: rgba(0,255,136,0.12); color: #00ff88; border: 1px solid rgba(0,255,136,0.3); }
-        .tag-event { background: rgba(255,26,117,0.12); color: #ff1a75; border: 1px solid rgba(255,26,117,0.3); }
-        .tag-guide { background: rgba(0,212,255,0.12); color: #00d4ff; border: 1px solid rgba(0,212,255,0.3); }
-        .tag-analyse { background: rgba(255,215,0,0.12); color: #FFD700; border: 1px solid rgba(255,215,0,0.3); }
-        .article-card h2 { font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 12px; line-height: 1.4; }
-        .article-meta { display: flex; gap: 16px; font-size: 13px; color: #b0b0d0; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
-        .article-meta i { color: #ff1a75; }
-        .article-excerpt { font-size: 14px; color: #b0b0d0; line-height: 1.7; padding: 0 28px 20px; min-height: 90px; }
-        .article-toggle { margin: 0 28px 28px; background: transparent; border: 1px solid rgba(255,26,117,0.4); color: #ff1a75; padding: 10px 20px; border-radius: 50px; font-size: 13px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; align-self: flex-start; }
-        .article-toggle:hover { background: rgba(255,26,117,0.1); }
-        .article-card-actions { display: flex; align-items: center; gap: 10px; margin: 0 28px 28px; flex-wrap: wrap; }
-        .share-btns { display: flex; gap: 8px; }
-        .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #d0d0e8; font-size: 16px; cursor: pointer; transition: all 0.25s; text-decoration: none; }
-        .share-btn:hover { border-color: #ff1a75; color: #ff1a75; transform: translateY(-2px); background: rgba(255,26,117,0.1); }
-        .share-btn-copy.copied { border-color: #00ff88; color: #00ff88; }
-        .share-btns-inner { display: flex; gap: 8px; padding: 16px 28px 4px; flex-wrap: wrap; }
-        .share-btns-inner .share-btn { width: auto; border-radius: 50px; padding: 8px 14px; gap: 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-        .like-btn { background: transparent; border: none; color: #a0a0c0; padding: 0; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.25s; margin-left: 4px; }
-        .like-btn:hover { color: #ff1a75; }
-        .like-btn.liked { color: #ff1a75; }
-        .like-btn .thumb { font-size: 14px; line-height: 1; transition: transform 0.2s; }
-        .like-btn.liked .thumb { transform: scale(1.25); }
-        .like-btn .like-count { font-weight: 700; min-width: 12px; }
-        .article-full { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
-        .article-full.open { max-height: 5000px; border-top: 1px solid rgba(255,26,117,0.15); }
-        .article-full-inner { padding: 28px; font-size: 15px; color: #d1d1e9; line-height: 1.85; }
-        .article-full-inner h3 { font-size: 17px; color: #ff1a75; margin: 22px 0 10px; }
-        .article-full-inner h3:first-child { margin-top: 0; }
-        .article-full-inner p { margin-bottom: 14px; }
-        .article-full-inner strong { color: #fff; }
-        .article-full-inner ul { margin: 8px 0 14px 20px; }
-        .article-full-inner ul li { margin-bottom: 6px; }
-        .article-full-inner a { color: #00d4ff; }
-        .results-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .results-table th { background: rgba(255,26,117,0.12); color: #ff1a75; padding: 10px 12px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(255,26,117,0.2); }
-        .results-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d1d1e9; }
-        .results-table tr:last-child td { border-bottom: none; }
-        .pos-badge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-size: 13px; font-weight: 700; }
-        .pos-1 { background: #FFD700; color: #1a1100; }
-        .pos-2 { background: #C0C0C0; color: #111; }
-        .pos-other { background: rgba(255,255,255,0.1); color: #b0b0d0; }
-        footer { background: rgba(0,0,0,0.95); padding: 40px 20px; text-align: center; border-top: 1px solid rgba(255,26,117,0.2); margin-top: 60px; }
-        footer p { color: #b0b0d0; margin-bottom: 8px; }
-        .social-links { display: flex; justify-content: center; gap: 20px; margin-top: 14px; }
-        .social-links a { color: #b0b0d0; text-decoration: none; transition: color 0.3s; }
-        .social-links a:hover { color: #ff1a75; }
-        @media (max-width: 768px) {
-            nav { padding: 15px 20px; }
-            .nav-links, nav .cta-button { display: none; }
-            .hamburger { display: flex; }
-            .blog-hero { padding: 50px 20px 35px; }
-            .blog-hero h1 { font-size: 32px; }
-            .blog-hero-title span { font-size: 32px; }
-            .blog-hero-logo { height: 200px; }
-            .articles-section { padding: 30px 16px; }
-            .articles-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-        }
-    
-        .internal-links { padding: 50px 60px; max-width: 1200px; margin: 0 auto; }
-        .internal-links h2 { font-size: 22px; font-weight: 700; color: #ffffff; margin-bottom: 20px; text-align: center; }
-        .internal-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-        .internal-link-card { background: linear-gradient(135deg, rgba(10,10,10,0.9), rgba(0,0,0,0.9)); border: 1px solid rgba(255,26,117,0.2); border-radius: 14px; padding: 20px; text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 14px; }
-        .internal-link-card:hover { border-color: rgba(255,26,117,0.5); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,26,117,0.15); }
-        .internal-link-card .ilc-icon { font-size: 24px; }
-        .internal-link-card .ilc-text strong { display: block; font-size: 14px; font-weight: 700; color: #ff1a75; margin-bottom: 3px; }
-        .internal-link-card .ilc-text span { font-size: 12px; color: #b0b0d0; }
-        @media (max-width: 768px) { .internal-links { padding: 30px 16px; } .internal-links-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
-
-            /* ── Cartes de même hauteur sur une même ligne (PC) ──
-           - cartes étirées à la hauteur de la ligne, titre = 3 lignes réservées (images alignées),
-           - l'extrait absorbe l'espace libre → bouton et partage toujours calés en bas.
-           Dès qu'un article est ouvert (.has-open), retour à l'alignement en haut pour ne pas étirer les voisines. */
-        @media (min-width: 769px) {
-            .articles-grid { align-items: stretch; }
-            .article-card { align-self: stretch; }
-            .article-card h2 { min-height: calc(3 * 1.4em); }
-            .article-excerpt { flex-grow: 1; }
-            .articles-grid.has-open { align-items: start; }
-            .articles-grid.has-open .article-card { align-self: start; }
-        }
-        /* ── Anti-débordement mobile : s'applique à TOUT contenu d'article futur ── */
-        .article-card, .article-card-top, .article-full, .article-full-inner { min-width: 0; max-width: 100%; }
-        .article-full-inner img, .article-full-inner video, .article-full-inner iframe, .article-full-inner svg { max-width: 100%; height: auto; }
-        .article-full-inner iframe { aspect-ratio: 16 / 9; width: 100%; }
-        .article-full-inner table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .article-full-inner pre, .article-full-inner code { max-width: 100%; overflow-x: auto; white-space: pre-wrap; }
-        .article-full-inner h3, .article-full-inner p, .article-full-inner li, .article-card h2, .article-excerpt { overflow-wrap: anywhere; }
-        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-
-        /* ── Bloc PREUVE : captures brutes (jeu, Instagram) cliquables en plein écran ── */
-        .proof { margin: 22px 0; padding: 16px; border: 1px solid rgba(0,212,255,0.25); border-radius: 14px; background: rgba(0,212,255,0.04); }
-        .proof-label { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #00d4ff; }
-        .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 10px; }
-        .proof-item { margin: 0; min-width: 0; }
-        .proof-thumb { display: block; width: 100%; padding: 0; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; overflow: hidden; background: #111; cursor: zoom-in; aspect-ratio: 16 / 10; transition: border-color 0.2s; }
-        .proof-thumb:hover, .proof-thumb:focus-visible { border-color: #00d4ff; outline: none; }
-        .article-full-inner .proof-thumb img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top center; display: block; }
-        .proof-item figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: #b0b0d0; }
-        .proof-note { margin: 12px 0 0 !important; font-size: 13px; line-height: 1.6; color: #b0b0d0; }
-        .proof-quote { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid #ff1a75; }
-        .proof-quote p { margin: 0 0 4px !important; font-style: italic; color: #fff; }
-        .proof-quote footer { margin: 0; padding: 0; background: none; border: 0; text-align: left; font-size: 13px; color: #b0b0d0; }
-        .proof-quote .proof-fr { font-style: normal; color: #d1d1e9; font-size: 14px; }
-        #proof-lightbox { margin: auto; width: min(1400px, 96vw); max-height: 94vh; padding: 0; border: 1px solid rgba(255,26,117,0.35); border-radius: 12px; background: #050506; color: #d1d1e9; }
-        #proof-lightbox::backdrop { background: rgba(0,0,0,0.88); }
-        #proof-lightbox .plb-body { display: flex; flex-direction: column; max-height: 94vh; }
-        #proof-lightbox .plb-img-wrap { overflow: auto; flex: 1 1 auto; min-height: 0; background: #000; }
-        #proof-lightbox .plb-img-wrap { display: flex; align-items: flex-start; justify-content: center; }
-        #proof-lightbox img { display: block; max-width: 100%; max-height: calc(94vh - 70px); width: auto; height: auto; margin: auto; cursor: zoom-in; }
-        #proof-lightbox img.is-zoomed { max-width: none; max-height: none; width: 100%; cursor: zoom-out; }
-        #proof-lightbox .plb-bar { display: flex; align-items: center; gap: 14px; padding: 12px 16px; font-size: 13px; line-height: 1.5; border-top: 1px solid rgba(255,255,255,0.08); }
-        #proof-lightbox .plb-caption { flex: 1; min-width: 0; }
-        #proof-lightbox a { color: #00d4ff; white-space: nowrap; }
-        #proof-lightbox .plb-close { flex-shrink: 0; padding: 8px 14px; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
-        #proof-lightbox .plb-close:hover { border-color: #ff1a75; color: #ff1a75; }
-        @media (max-width: 600px) { #proof-lightbox .plb-bar { flex-wrap: wrap; } #proof-lightbox .plb-caption { flex-basis: 100%; } #proof-lightbox .plb-open { margin-right: auto; } }
-        </style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon_512.png">
     <link rel="apple-touch-icon" href="/favicon_512.png">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   SimTek Performance — Refonte visuelle (index)
+   Sobre · lisible · sport auto. Contenu et SEO inchangés.
+   ═══════════════════════════════════════════════════════════ */
+
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --bg: #09090b;
+    --surface: #101013;
+    --surface-2: #17171b;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --text: #f3f3f5;
+    --text-soft: #c4c4cc;
+    --muted: #8e8e99;
+    --accent: #ff1a75;
+    --accent-hover: #ff4d96;
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --nav-h: 72px;
+    --maxw: 1200px;
+    --radius: 6px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    counter-reset: sec;
+}
+
+img { max-width: 100%; }
+::selection { background: var(--accent); color: #fff; }
+
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+/* Emojis décoratifs des titres : masqués visuellement, le texte reste dans la page */
+.emoji { display: none; }
+
+/* ─── Boutons ─────────────────────────────────────────────── */
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: var(--radius);
+    padding: 12px 22px;
+    font: 600 14px/1 var(--sans);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color .2s ease;
+}
+.cta-button:hover { background: var(--accent-hover); }
+
+/* ─── Navigation ──────────────────────────────────────────── */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    height: var(--nav-h);
+    padding: 0 40px;
+    background: rgba(9, 9, 11, 0.9);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+}
+/* Logo : le fichier est un carré 600×600 avec le logo au centre.
+   On le recadre sur le logo, et on éclaircit le « SIM » noir pour qu'il reste lisible sur fond sombre. */
+.logo { position: relative; flex-shrink: 0; width: 190px; height: 58px; overflow: hidden; }
+.logo-img {
+    display: block;
+    width: 300px; height: auto; max-width: none;
+    margin: -125px 0 0 -54px;
+    filter: invert(1) hue-rotate(180deg) brightness(1.15);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin-left: auto;
+}
+.nav-links a {
+    position: relative;
+    display: block;
+    padding: 8px 0;
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 2px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease;
+}
+.nav-links a:hover,
+.nav-links a[href="#hero"] { color: #fff; }
+.nav-links a:hover::after,
+.nav-links a[href="#hero"]::after { transform: scaleX(1); }
+
+nav > .cta-button { flex-shrink: 0; }
+
+/* Menu mobile */
+.hamburger {
+    display: none;
+    width: 44px; height: 44px;
+    margin-left: auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+    z-index: 1002;
+}
+.hamburger span {
+    display: block;
+    width: 20px; height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform .25s ease, opacity .2s ease;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: none;
+    padding: calc(var(--nav-h) + 24px) 24px 32px;
+    background: var(--bg);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+}
+.mobile-menu.active { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+.mobile-menu-content {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+.mobile-menu-heading {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+.mobile-menu-links { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 2px;
+    border-bottom: 1px solid var(--line);
+    color: #fff;
+    text-decoration: none;
+    font: 700 30px/1.1 var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+}
+.mobile-link::after { content: "→"; font-family: var(--sans); font-size: 18px; color: var(--muted); }
+.mobile-link.is-active { color: var(--accent); }
+.mobile-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius);
+    font: 600 16px/1 var(--sans);
+    text-decoration: none;
+}
+.mobile-menu-signature {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+}
+body.menu-open { overflow: hidden; }
+
+@media (max-width: 1120px) {
+    nav { padding: 0 20px; }
+    .nav-links, nav > .cta-button { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+    .logo { width: 150px; height: 46px; }
+    .logo-img { width: 237px; margin: -98px 0 0 -42px; }
+}
+
+
+/* ─── Éléments communs aux pages intérieures ──────────────── */
+.emoji { display: none; }
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+/* Textes en dégradé rose→cyan posés en ligne : on les passe en couleur unie */
+.gradient-text,
+[style*="background-clip:text"], [style*="background-clip: text"] {
+    background: none !important;
+    -webkit-background-clip: border-box !important; background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--accent) !important;
+}
+[style*="color:#444"], [style*="color: #444"] { color: var(--muted) !important; }
+
+.eyebrow-base, .hero-eyebrow, .section-eyebrow, .stats-eyebrow {
+    font: 600 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent);
+}
+
+/* Boutons */
+.btn, .hero-cta, .package-btn, .submit-btn, .submit-button, .partner-button, .discord-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 28px; border: 0; border-radius: var(--radius); cursor: pointer;
+    background: var(--accent); color: #fff; text-decoration: none; text-transform: none;
+    font: 600 15px/1 var(--sans); letter-spacing: 0; box-shadow: none;
+    transition: background .2s ease, border-color .2s ease;
+}
+.hero-cta:hover, .package-btn:hover, .submit-btn:hover, .submit-button:hover,
+.partner-button:hover, .discord-button:hover { background: var(--accent-hover); transform: none; box-shadow: none; }
+
+/* Liens internes de fin de page */
+.internal-links { padding: 24px max(40px, calc((100vw - var(--maxw)) / 2)) 72px; background: none; }
+.internal-links h2 { font: 700 26px/1 var(--display) !important; letter-spacing: .04em; text-transform: uppercase; text-align: left !important; margin: 0 0 22px !important; color: #fff !important; }
+.internal-links-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: none; margin: 0; }
+.internal-link-card {
+    display: block; padding: 20px 22px; text-decoration: none; color: #fff;
+    background: var(--surface-2); border: 1px solid rgba(255, 255, 255, .14); border-radius: var(--radius);
+    transition: border-color .2s ease, background .2s ease;
+}
+.internal-link-card:hover { border-color: var(--accent); background: #1d1d22; transform: none; }
+.ilc-icon { display: none; }
+.ilc-text strong { display: block; font: 700 20px/1.1 var(--display); letter-spacing: .03em; text-transform: uppercase; }
+.ilc-text span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+@media (max-width: 960px) { .internal-links-grid { grid-template-columns: 1fr 1fr; } .internal-links { padding: 16px 20px 56px; } }
+@media (max-width: 520px) { .internal-links-grid { grid-template-columns: 1fr; } }
+
+/* Formulaires */
+.form-group { margin-bottom: 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 640px) { .form-row { grid-template-columns: 1fr; gap: 0; } }
+label { display: block; margin-bottom: 8px; font: 600 13px/1.3 var(--sans); letter-spacing: .02em; color: var(--text-soft); }
+.required { color: var(--accent); }
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], select, textarea {
+    width: 100%; padding: 13px 14px; background: var(--bg); color: #fff;
+    border: 1px solid var(--line-strong); border-radius: var(--radius);
+    font: 400 15px/1.4 var(--sans); transition: border-color .2s ease;
+}
+textarea { min-height: 140px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+::placeholder { color: #6b6b76; }
+select option { background: var(--surface); color: #fff; }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; }
+
+
+/* ═══ ACTUALITÉS ═══════════════════════════════════════════ */
+.blog-hero { padding: 72px max(40px, calc((100vw - var(--maxw)) / 2)) 40px; text-align: left; background: var(--bg); border: 0; }
+.blog-hero::before { display: none; }
+.blog-hero-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 0 18px; margin-bottom: 18px; }
+.blog-hero-title span { font: 700 clamp(44px, 7vw, 88px)/.98 var(--display) !important; letter-spacing: .005em; text-transform: uppercase; }
+.blog-hero-title span[style*="width:18px"] { display: none !important; }
+.blog-hero p { font-size: 18px; color: var(--text-soft); }
+.blog-hero-logo { display: none; }
+
+.articles-section { max-width: none; margin: 0; padding: 24px max(40px, calc((100vw - var(--maxw)) / 2)) 72px; }
+.articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 20px; align-items: start; }
+
+.article-card {
+    display: flex; flex-direction: column; min-width: 0; overflow: hidden; align-self: stretch;
+    background: var(--surface-2); border: 1px solid rgba(255, 255, 255, .14); border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .3); transform: none; transition: border-color .2s ease;
+}
+.article-card:hover { transform: none; border-color: rgba(255, 255, 255, .32); box-shadow: 0 6px 18px rgba(0, 0, 0, .3); }
+.articles-grid.has-open .article-card { align-self: start; }
+.article-card-top { padding: 24px 24px 0; min-width: 0; }
+.article-cover { display: block; width: 100%; height: 200px; min-height: 200px; max-height: 200px; object-fit: cover; object-position: center top; }
+.article-no-cover { display: block; width: 100%; height: 3px; background: var(--accent); opacity: .6; }
+.article-card > .article-cover, .article-card > .article-no-cover { order: -1; }
+.article-card-top { order: 0; }
+
+.article-tag {
+    display: inline-block; margin-bottom: 14px; padding: 0; border: 0; background: none !important;
+    font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+}
+.tag-resultat { color: #4ade80 !important; } .tag-event { color: var(--accent) !important; } .tag-guide { color: #38bdf8 !important; } .tag-analyse { color: #fbbf24 !important; }
+.article-card h2 { margin-bottom: 12px; font: 600 19px/1.35 var(--sans); color: #fff; letter-spacing: 0; text-transform: none; text-align: left; background: none; -webkit-text-fill-color: #fff; }
+.article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 16px; font-size: 13px; color: var(--muted); }
+.article-meta i { color: var(--accent); margin-right: 4px; }
+.article-excerpt { min-height: 90px; padding: 0 24px 18px; font-size: 14.5px; line-height: 1.65; color: var(--text-soft); flex-grow: 1; }
+.article-excerpt strong { color: #fff; }
+
+.article-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 24px 24px; }
+.article-toggle {
+    margin: 0 24px 24px; padding: 11px 18px; cursor: pointer;
+    background: none; color: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius);
+    font: 600 13px/1 var(--sans); letter-spacing: .02em; transition: border-color .2s ease, color .2s ease;
+}
+.article-card-actions .article-toggle { margin: 0; }
+.article-toggle:hover { background: none; border-color: var(--accent); color: var(--accent); }
+.share-btns { display: flex; gap: 6px; margin-left: auto; }
+.share-btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; cursor: pointer;
+    background: none; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: var(--radius);
+    transition: color .2s ease, border-color .2s ease;
+}
+.share-btn:hover { background: none; transform: none; color: var(--accent); border-color: var(--accent); }
+.share-btn-copy.copied { color: #4ade80; border-color: #4ade80; }
+.share-btns-inner { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 0 0; margin-top: 10px; border-top: 1px solid var(--line); }
+.share-btns-inner .share-btn { width: auto; padding: 9px 14px; gap: 8px; font: 600 12px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; }
+.like-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; padding: 0; background: none; border: 0; cursor: pointer; font-size: 13px; color: var(--muted); }
+.like-btn:hover, .like-btn.liked { color: var(--accent); }
+.like-btn .thumb { font-size: 14px; line-height: 1; transition: transform .2s ease; }
+.like-btn.liked .thumb { transform: scale(1.2); }
+.like-btn .like-count { min-width: 12px; font-weight: 600; }
+
+/* Article déplié */
+.article-full { max-height: 0; overflow: hidden; min-width: 0; transition: max-height .4s ease; }
+.article-full.open { max-height: 5000px; border-top: 1px solid var(--line); }
+.article-full-inner { min-width: 0; max-width: 100%; padding: 26px 24px 24px; font-size: 15px; line-height: 1.8; color: var(--text-soft); }
+.article-full-inner h3 { margin: 26px 0 10px; font: 700 24px/1.1 var(--display); letter-spacing: .03em; text-transform: uppercase; color: #fff; }
+.article-full-inner h3:first-child { margin-top: 0; }
+.article-full-inner p { margin-bottom: 14px; }
+.article-full-inner strong { color: #fff; }
+.article-full-inner ul { margin: 8px 0 14px 20px; } .article-full-inner ul li { margin-bottom: 6px; }
+.article-full-inner a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.article-full-inner div[style*="#00d4ff"] { color: var(--accent) !important; font: 600 12px/1 var(--sans) !important; letter-spacing: .14em !important; }
+.article-full-inner img, .article-full-inner video, .article-full-inner iframe, .article-full-inner svg { max-width: 100%; height: auto; }
+.article-full-inner iframe { aspect-ratio: 16 / 9; width: 100%; }
+.article-full-inner h3, .article-full-inner p, .article-full-inner li, .article-card h2, .article-excerpt { overflow-wrap: anywhere; }
+
+.results-table, .article-full-inner table { display: block; width: 100%; max-width: 100%; margin: 16px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; border-collapse: collapse; font-size: 14px; }
+.results-table th { padding: 10px 12px; text-align: left; background: var(--bg); color: var(--muted); font: 600 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--line-strong); }
+.results-table td { padding: 10px 12px; color: var(--text-soft); border-bottom: 1px solid var(--line); }
+.results-table tr:last-child td { border-bottom: 0; }
+.pos-badge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 4px; font: 700 13px/1 var(--sans); }
+.pos-1 { background: #f5c518; color: #1a1100; } .pos-2 { background: #c0c0c8; color: #111; } .pos-other { background: rgba(255, 255, 255, .1); color: var(--muted); }
+
+/* Preuves (captures) */
+.proof { margin: 22px 0; padding: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
+.proof-label { margin-bottom: 12px; font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 10px; }
+.proof-item { margin: 0; min-width: 0; }
+.proof-thumb { display: block; width: 100%; padding: 0; overflow: hidden; background: #111; cursor: zoom-in; aspect-ratio: 16 / 10; border: 1px solid var(--line-strong); border-radius: 4px; transition: border-color .2s ease; }
+.proof-thumb:hover, .proof-thumb:focus-visible { border-color: var(--accent); outline: none; }
+.article-full-inner .proof-thumb img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top center; }
+.proof-item figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.proof-note { margin: 12px 0 0 !important; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.proof-quote { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--accent); }
+.proof-quote p { margin: 0 0 4px !important; font-style: italic; color: #fff; }
+.proof-quote footer { margin: 0; padding: 0; display: block; max-width: none; background: none; border: 0; text-align: left; font-size: 13px; color: var(--muted); }
+.proof-quote .proof-fr { font-style: normal; font-size: 14px; color: var(--text-soft); }
+#proof-lightbox { margin: auto; width: min(1400px, 96vw); max-height: 94vh; padding: 0; background: #050506; color: var(--text-soft); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+#proof-lightbox::backdrop { background: rgba(6, 6, 8, .92); }
+#proof-lightbox .plb-body { display: flex; flex-direction: column; max-height: 94vh; }
+#proof-lightbox .plb-img-wrap { display: flex; align-items: flex-start; justify-content: center; overflow: auto; flex: 1 1 auto; min-height: 0; background: #000; }
+#proof-lightbox img { display: block; max-width: 100%; max-height: calc(94vh - 70px); width: auto; height: auto; margin: auto; cursor: zoom-in; }
+#proof-lightbox img.is-zoomed { max-width: none; max-height: none; width: 100%; cursor: zoom-out; }
+#proof-lightbox .plb-bar { display: flex; align-items: center; gap: 14px; padding: 12px 16px; font-size: 13px; line-height: 1.5; border-top: 1px solid var(--line); }
+#proof-lightbox .plb-caption { flex: 1; min-width: 0; }
+#proof-lightbox a { color: var(--accent); white-space: nowrap; }
+#proof-lightbox .plb-close { flex-shrink: 0; padding: 8px 14px; background: none; color: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; cursor: pointer; }
+#proof-lightbox .plb-close:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 768px) {
+    .blog-hero { padding: 48px 20px 24px; }
+    .articles-section { padding: 16px 16px 48px; }
+    .articles-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .article-card h2 { min-height: calc(3 * 1.35em); }
+    .article-card-top { padding: 20px 20px 0; }
+    .article-excerpt { padding: 0 20px 16px; }
+    .article-card-actions { margin: 0 20px 20px; }
+    .article-toggle { margin: 0 20px 20px; }
+    .article-full-inner { padding: 22px 20px; }
+    #proof-lightbox .plb-caption { flex-basis: 100%; } #proof-lightbox .plb-open { margin-right: auto; }
+}
+
+/* Menu plus long sur cette page (Live, Championnats) */
+nav { gap: 22px; padding: 0 28px; }
+.nav-links { gap: 20px; }
+.nav-links a { font-size: 13.5px; }
+nav > .cta-button { padding: 11px 16px; font-size: 13px; white-space: nowrap; }
+@media (max-width: 1400px) {
+    nav { padding: 0 20px; }
+    .nav-links, nav > .cta-button { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+    .logo { width: 150px; height: 46px; }
+    .logo-img { width: 237px; margin: -98px 0 0 -42px; }
+}
+
+/* ─── Pied de page ────────────────────────────────────────── */
+footer {
+    max-width: calc(var(--maxw) + 80px);
+    margin: 0 auto;
+    padding: 40px 40px 64px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 40px;
+    row-gap: 4px;
+    align-items: center;
+}
+footer p { grid-column: 1; color: var(--muted); font-size: 14px; }
+footer p:first-child { color: var(--text-soft); }
+.social-links { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 10px; flex-wrap: wrap; }
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    transition: color .2s ease, border-color .2s ease;
+}
+.social-links a:hover { color: #fff; border-color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    body.loaded .scroll-animate:not(.is-visible) { opacity: 1; transform: none; }
+}
+
+@media (max-width: 960px) {
+    footer { grid-template-columns: 1fr; padding: 44px 20px 56px; row-gap: 6px; }
+    .social-links { grid-column: 1; grid-row: auto; margin-top: 18px; }
+}
+
+</style>
 </head>
 <body>
 
@@ -453,7 +796,7 @@
             <a href="/"><img src="Logo_SIMTEK.webp" alt="SimTek Performance — Équipe simracing française" class="logo-img" width="160" height="80"></a>
         </div>
         <ul class="nav-links">
-            <li><a href="/#live" style="color:#ff1a75;font-weight:700;">🔴 Live</a></li>
+            <li><a href="/#live" style="color:#ff1a75;font-weight:700;"><span class="emoji" aria-hidden="true">🔴</span> Live</a></li>
             <li><a href="/">Accueil</a></li>
             <li><a href="/planning">Planning</a></li>
             <li><a href="/planning#championnats">Championnats</a></li>
@@ -509,12 +852,12 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-wec-team-6h-s13-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-resultat">🏆 Résultats · Results</span>
+        <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultats · Results</span>
         <h2>WEC Team 6H : SimTek Alpha 5e mondial, 1re équipe française et 1re marque</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 9 décembre 2026</span>
             <span><i class="fas fa-flag-checkered"></i> WEC Team 6H</span>
-            <button class="like-btn" data-id="wec-team-6h-s13-2026" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+            <button class="like-btn" data-id="wec-team-6h-s13-2026" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
         </div>
     </div>
     <img src="wec-6h-s13-cover.webp" alt="Classement Nationalité du WEC Team 6H saison 13 : SimTek Performance Alpha GT3 A, 1re équipe française" class="article-cover" width="1600" height="571" loading="lazy">
@@ -628,13 +971,13 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-for-anna-spa-2027">
     <div class="article-card-top">
-        <span class="article-tag tag-event">⭐ Événement spécial</span>
+        <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
         <h2>2.4h for Anna&nbsp;: SimTek Performance s'engage pour la bonne cause à Spa</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 16 nov. 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="for-anna-spa-2027" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -676,33 +1019,33 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-24h-lemans-double-victoire-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-resultat">🏆 Résultats</span>
+        <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultats</span>
         <h2>24 Heures du Mans : double victoire SimTek Performance en Hypercar et GT3</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 25 oct. 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="24h-lemans-double-victoire-2026" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
     <img src="simtek-24h-lemans-double-victoire.webp" alt="SimTek Performance 1re en Hypercar et en GT3 aux 24 Heures du Mans sur Le Mans Ultimate" class="article-cover" width="1144" height="440">
-    <p class="article-excerpt">Quelle course ! SimTek Performance réalise le doublé sur Le Mans Ultimate en remportant les catégories <strong>Hypercar et GT3</strong> ! 🔥</p>
+    <p class="article-excerpt">Quelle course ! SimTek Performance réalise le doublé sur Le Mans Ultimate en remportant les catégories <strong>Hypercar et GT3</strong> ! <span class="emoji" aria-hidden="true">🔥</span></p>
     <button class="article-toggle" onclick="toggleArticle('24h-lemans-double-victoire-2026', this)">Lire l'article ▼</button>
     <div class="article-full" id="full-24h-lemans-double-victoire-2026">
         <div class="article-full-inner">
 
-            <p>Quelle course ! SimTek Performance réalise le doublé sur Le Mans Ultimate en remportant les catégories Hypercar et GT3 ! 🔥</p>
+            <p>Quelle course ! SimTek Performance réalise le doublé sur Le Mans Ultimate en remportant les catégories Hypercar et GT3 ! <span class="emoji" aria-hidden="true">🔥</span></p>
 
-            <p>🥇 <strong>VICTOIRE EN HYPERCAR – Porsche 963</strong><br>
+            <p><span class="emoji" aria-hidden="true">🥇</span> <strong>VICTOIRE EN HYPERCAR – Porsche 963</strong><br>
             Clément / Bryan / Hugo<br>
-            📊 398 tours bouclés<br>
-            ⏱️ Meilleur tour : 3:27.117</p>
+            <span class="emoji" aria-hidden="true">📊</span> 398 tours bouclés<br>
+            <span class="emoji" aria-hidden="true">⏱️</span> Meilleur tour : 3:27.117</p>
 
-            <p>🥇 <strong>VICTOIRE EN GT3 – Porsche GT3 Élite</strong><br>
+            <p><span class="emoji" aria-hidden="true">🥇</span> <strong>VICTOIRE EN GT3 – Porsche GT3 Élite</strong><br>
             Florent / Thibault.C / Maxime / Christophe<br>
-            📊 353 tours bouclés<br>
-            ⏱️ Meilleur tour : 3:55.813</p>
+            <span class="emoji" aria-hidden="true">📊</span> 353 tours bouclés<br>
+            <span class="emoji" aria-hidden="true">⏱️</span> Meilleur tour : 3:55.813</p>
 
             <div class="proof">
                 <div class="proof-label">✔ Preuve — récapitulatif de course in-game</div>
@@ -725,7 +1068,7 @@
 
             <p>24 heures de concentration, de stratégie et de relais au millimètre pour deux victoires bien méritées.</p>
 
-            <p>🤝 <strong>Merci à nos partenaires qui ont rendu cette aventure possible :</strong></p>
+            <p><span class="emoji" aria-hidden="true">🤝</span> <strong>Merci à nos partenaires qui ont rendu cette aventure possible :</strong></p>
             <ul>
                 <li>Compute Rent → <a href="https://www.computerent.fr" target="_blank" rel="noopener">computerent.fr</a></li>
                 <li>VueSonicShop → <a href="https://www.vuesonicshop.com" target="_blank" rel="noopener">vuesonicshop.com</a></li>
@@ -743,13 +1086,13 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-24h-lemans-5-voitures-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-event">⭐ Événement spécial</span>
+        <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
         <h2>24 Heures du Mans : SimTek Performance engage 5 Porsche</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 23 oct. 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="24h-lemans-5-voitures-2026" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -802,13 +1145,13 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-partenariat-clemauto-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-event">⭐ Événement spécial</span>
+        <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
         <h2>SimTek Performance accueille un nouveau partenaire : ClemAuto</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 23 oct. 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="partenariat-clemauto-2026" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -840,13 +1183,13 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-12h-boccokart-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-resultat">🏆 Résultat de course</span>
+        <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultat de course</span>
         <h2>12H de la BoccoKart : P15 en qualifs, P10 à l'arrivée et un week-end inoubliable</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 28 sept. 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Karting</span>
             <button class="like-btn" data-id="12h-boccokart-2026" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -874,13 +1217,13 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-classement-gt3-elite-r3-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-resultat">🏆 Résultat de course</span>
+        <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultat de course</span>
         <h2>Classement GT3 Elite : SimTek Performance solide sur le podium provisoire</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 27 sept. 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="classement-gt3-elite-r3-2026" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -921,7 +1264,7 @@
                 <tbody>
                     <tr><td>1</td><td>SimRC Endurance Team GT3</td><td>🇩🇪</td><td>248</td><td>257</td><td>236</td><td>740</td></tr>
                     <tr><td>2</td><td>La Porscherie PulledPork</td><td>🇫🇷</td><td>216</td><td>209</td><td>228</td><td>654</td></tr>
-                    <tr><td>🥉 3</td><td><strong>SimTek Performance GT3 Elite</strong></td><td>🇫🇷</td><td>212</td><td>234</td><td>196</td><td><strong>642</strong></td></tr>
+                    <tr><td><span class="emoji" aria-hidden="true">🥉</span> 3</td><td><strong>SimTek Performance GT3 Elite</strong></td><td>🇫🇷</td><td>212</td><td>234</td><td>196</td><td><strong>642</strong></td></tr>
                     <tr><td>4</td><td>PT Racerz eSports ChouricoGP</td><td>🇵🇹</td><td>210</td><td>225</td><td>201</td><td>636</td></tr>
                     <tr><td>5</td><td>Reifenwärmer auf 5 BF</td><td>🇩🇪</td><td>194</td><td>230</td><td>210</td><td>634</td></tr>
                 </tbody>
@@ -939,13 +1282,13 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-partenariat-updesk-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-event">⭐ Événement spécial</span>
+        <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
         <h2>SimTek Performance annonce son partenariat avec UP&DESK</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 6 sept. 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="partenariat-updesk-2026" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -976,13 +1319,13 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-morgan-chef-bravo-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-event">⭐ Événement spécial</span>
+        <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
         <h2>SimTek Performance : Morgan nommé chef d'équipe de La Bravo</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 10 août 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="morgan-chef-bravo-2026" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -1010,13 +1353,13 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-arrivee-mathis-lionet-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-event">⭐ Événement spécial</span>
+        <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
         <h2>SimTek Performance annonce l'arrivée de deux nouveaux pilotes : Mathis et Lionel</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 10 août 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="arrivee-mathis-lionet-2026" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -1047,13 +1390,13 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-livree-24h-lemans-2026" data-publish="false" style="display:none;">
     <div class="article-card-top">
-        <span class="article-tag tag-event">⭐ Événement spécial</span>
+        <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
         <h2>SimTek Performance dévoile sa livrée spéciale pour les 24 Heures du Mans 2026</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 10 août 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="livree-24h-lemans-2026" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -1087,13 +1430,13 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-fuji-duel-dragone-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-resultat">🏆 Résultat de course</span>
+        <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultat de course</span>
         <h2>6 Heures de Fuji : duel sous la pluie entre SimTek Performance et Dragone Racing</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 2 août 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="fuji-duel-dragone-2026" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -1162,13 +1505,13 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-elms-fuji-r4-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-resultat">🏆 Résultats</span>
+        <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultats</span>
         <h2>ELMS World Tour, Fuji : victoire GT3, SimTek 1re équipe française et 5e mondiale</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 1 août 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="elms-fuji-r4-2026" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -1189,7 +1532,7 @@
             <table class="results-table">
                 <thead><tr><th>Pos. Gén.</th><th>Classe</th><th>Équipe</th><th>Tours</th><th>Meilleur tour</th><th>Écart</th><th>Points</th></tr></thead>
                 <tbody>
-                    <tr><td>7</td><td>🥇 GT3 P1</td><td><strong>SimTek Performance GT3 Elite</strong></td><td>198</td><td><strong>1:41.629</strong></td><td>+20 tours</td><td>233</td></tr>
+                    <tr><td>7</td><td><span class="emoji" aria-hidden="true">🥇</span> GT3 P1</td><td><strong>SimTek Performance GT3 Elite</strong></td><td>198</td><td><strong>1:41.629</strong></td><td>+20 tours</td><td>233</td></tr>
                     <tr><td>8</td><td>GT3 P2</td><td>Dragone Racing Three</td><td>197</td><td>1:41.496</td><td>+21 tours</td><td>227</td></tr>
                     <tr><td>9</td><td>GT3 P3</td><td>Zephyrus e-Sports ONCE</td><td>196</td><td>1:41.794</td><td>+22 tours</td><td>221</td></tr>
                 </tbody>
@@ -1242,12 +1585,12 @@
 <!-- ================================================================ -->
 <article class="article-card" id="article-midnight-club-annonce">
     <div class="article-card-top">
-        <span class="article-tag tag-event">🎯 Événement</span>
+        <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">🎯</span> Événement</span>
         <h2>SimTek Performance lance le Midnight Club — un championnat Mercedes GT3 100% nocturne</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 25 juillet 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
-            <button class="like-btn" data-id="midnight-club-annonce" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+            <button class="like-btn" data-id="midnight-club-annonce" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
         </div>
     </div>
     <img src="midnight-club-annonce.webp" alt="SimTek Performance Midnight Club — Championnat Mercedes AMG GT3 nocturne 2026" class="article-cover" width="1672" height="941" loading="lazy">
@@ -1287,9 +1630,9 @@
             <table class="results-table">
                 <thead><tr><th>Position</th><th>Points</th><th>Bonus</th></tr></thead>
                 <tbody>
-                    <tr><td>🥇 1er</td><td><strong>21</strong></td><td>+3 pts</td></tr>
-                    <tr><td>🥈 2e</td><td><strong>19</strong></td><td>+2 pts</td></tr>
-                    <tr><td>🥉 3e</td><td><strong>17</strong></td><td>+1 pt</td></tr>
+                    <tr><td><span class="emoji" aria-hidden="true">🥇</span> 1er</td><td><strong>21</strong></td><td>+3 pts</td></tr>
+                    <tr><td><span class="emoji" aria-hidden="true">🥈</span> 2e</td><td><strong>19</strong></td><td>+2 pts</td></tr>
+                    <tr><td><span class="emoji" aria-hidden="true">🥉</span> 3e</td><td><strong>17</strong></td><td>+1 pt</td></tr>
                     <tr><td>4e</td><td>15</td><td>—</td></tr>
                     <tr><td>5e</td><td>14</td><td>—</td></tr>
                     <tr><td>6e</td><td>13</td><td>—</td></tr>
@@ -1319,13 +1662,13 @@
 <!-- ARTICLE LMU US TRACK PASS -->
 <article class="article-card" id="article-lmu-us-track-pass">
     <div class="article-card-top">
-        <span class="article-tag tag-analyse">🔍 Analyse</span>
+        <span class="article-tag tag-analyse"><span class="emoji" aria-hidden="true">🔍</span> Analyse</span>
         <h2>Le Mans Ultimate US Track Pass : Daytona, Laguna Seca et 4 autres circuits américains débarquent dans LMU</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 10 juillet 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
             <button class="like-btn" data-id="lmu-us-track-pass" data-base="0">
-                <span class="thumb">👍</span><span class="like-count">0</span>
+                <span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span>
             </button>
         </div>
     </div>
@@ -1368,12 +1711,12 @@
                         <!-- ARTICLE ELMS GT3 ELITE R1 2026 -->
 <article class="article-card" id="article-elms-gt3-elite-r1-2026">
     <div class="article-card-top">
-        <span class="article-tag tag-resultat">🏆 Résultats</span>
+        <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultats</span>
         <h2>ELMS GT3 Elite — Manche 1 : SimTek Performance GT3 Elite 2e équipe française</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 28 juin 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
-            <button class="like-btn" data-id="elms-gt3-elite-r1-2026" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+            <button class="like-btn" data-id="elms-gt3-elite-r1-2026" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
         </div>
     </div>
     <img src="elms-gt3-elite-classement-r1.webp" alt="Classement championnat ELMS GT3 Elite Manche 1, filtre nationalité France — SimTek Performance P2" class="article-cover" width="1630" height="805" loading="lazy">
@@ -1458,12 +1801,12 @@
 ════════════════════════════════════════════════ -->
 <article class="article-card" id="article-erreurs-debutant-lmu">
     <div class="article-card-top">
-        <span class="article-tag tag-guide">📖 Guide</span>
+        <span class="article-tag tag-guide"><span class="emoji" aria-hidden="true">📖</span> Guide</span>
         <h2>Débuter en simracing endurance sur LMU — les 5 erreurs à éviter</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 25 juin 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
-            <button class="like-btn" data-id="erreurs-debutant-lmu" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+            <button class="like-btn" data-id="erreurs-debutant-lmu" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
         </div>
     </div>
     <img src="guide-debutant-lmu-erreurs.webp" alt="Débuter en simracing endurance LMU — les 5 erreurs à éviter — SimTek Performance" class="article-cover" width="900" height="400" loading="lazy">
@@ -1507,12 +1850,12 @@
 ════════════════════════════════════════════════ -->
 <article class="article-card" id="article-lmu-vs-iracing-vs-acc">
     <div class="article-card-top">
-        <span class="article-tag tag-analyse">🔍 Analyse</span>
+        <span class="article-tag tag-analyse"><span class="emoji" aria-hidden="true">🔍</span> Analyse</span>
         <h2>LMU vs iRacing vs ACC — quel simulateur choisir en 2026 ?</h2>
         <div class="article-meta">
             <span><i class="fas fa-calendar"></i> 25 juin 2026</span>
             <span><i class="fas fa-flag-checkered"></i> Simracing</span>
-            <button class="like-btn" data-id="lmu-vs-iracing-vs-acc" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+            <button class="like-btn" data-id="lmu-vs-iracing-vs-acc" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
         </div>
     </div>
     <img src="lmu-vs-iracing-vs-acc.webp" alt="LMU vs iRacing vs ACC — comparatif simulateur simracing 2026 — SimTek Performance" class="article-cover" width="900" height="400" loading="lazy">
@@ -1526,12 +1869,12 @@
             <p>Son point fort indiscutable : le retour de force (FFB). LMU offre une expérience au volant plus riche et plus vivante que ACC, avec une communication très précise de l'état des pneus et de l'adhérence. Le netcode est également supérieur à iRacing — les contacts entre voitures sont mieux gérés, ce qui réduit les incidents injustes en course.</p>
             <p>Côté budget, c'est le plus accessible : le jeu de base est à 39,99 € sur Steam, et l'accès complet à tout le contenu 2023-2026 revient à environ 90 €. Un abonnement Race Control Pro à 7,99 €/mois donne accès à tout le contenu et débloque les championnats officiels.</p>
             <ul>
-                <li>✅ FFB de référence</li>
-                <li>✅ Contenu WEC officiel et authentique</li>
-                <li>✅ Meilleur netcode que iRacing</li>
-                <li>✅ Le moins cher des trois</li>
-                <li>❌ Contenu limité aux GT et prototypes WEC/ELMS</li>
-                <li>❌ Moins de modes de jeu variés</li>
+                <li><span class="emoji" aria-hidden="true">✅</span> FFB de référence</li>
+                <li><span class="emoji" aria-hidden="true">✅</span> Contenu WEC officiel et authentique</li>
+                <li><span class="emoji" aria-hidden="true">✅</span> Meilleur netcode que iRacing</li>
+                <li><span class="emoji" aria-hidden="true">✅</span> Le moins cher des trois</li>
+                <li><span class="emoji" aria-hidden="true">❌</span> Contenu limité aux GT et prototypes WEC/ELMS</li>
+                <li><span class="emoji" aria-hidden="true">❌</span> Moins de modes de jeu variés</li>
             </ul>
 
             <h3>iRacing — la plateforme compétitive ultime</h3>
@@ -1539,12 +1882,12 @@
             <p>iRacing propose également le système météo Tempest, le plus avancé du secteur avec des conditions dynamiques très réalistes. En revanche, son netcode produit davantage de "ghost contacts" — des touches sans contact réel — ce qui peut générer des incidents et des pénalités frustrants en pleine bataille.</p>
             <p>C'est aussi le plus cher : un abonnement est obligatoire : 14,99 €/mois, ou 125,99 €/an (soit environ 10,5 €/mois), et la plupart des voitures et circuits sont payants en sus (entre 5 et 15 € l'unité). Construire un catalogue complet revient rapidement à plusieurs centaines d'euros.</p>
             <ul>
-                <li>✅ Catalogue de contenu gigantesque</li>
-                <li>✅ Communauté mondiale très active</li>
-                <li>✅ Système météo Tempest très avancé</li>
-                <li>❌ Le plus cher des trois</li>
-                <li>❌ Netcode inférieur à LMU (ghost contacts)</li>
-                <li>❌ Courbe d'apprentissage administrative importante</li>
+                <li><span class="emoji" aria-hidden="true">✅</span> Catalogue de contenu gigantesque</li>
+                <li><span class="emoji" aria-hidden="true">✅</span> Communauté mondiale très active</li>
+                <li><span class="emoji" aria-hidden="true">✅</span> Système météo Tempest très avancé</li>
+                <li><span class="emoji" aria-hidden="true">❌</span> Le plus cher des trois</li>
+                <li><span class="emoji" aria-hidden="true">❌</span> Netcode inférieur à LMU (ghost contacts)</li>
+                <li><span class="emoji" aria-hidden="true">❌</span> Courbe d'apprentissage administrative importante</li>
             </ul>
 
             <h3>Assetto Corsa Competizione — le roi GT3</h3>
@@ -1552,12 +1895,12 @@
             <p>En 2026, ACC reste une très bonne simulation GT3, mais son FFB est désormais en retrait par rapport à LMU — LMU offre une expérience au volant plus engageante et plus précise dans les sensations. La gestion de la météo d'ACC repose sur un simple paramètre de "variabilité", là où LMU et iRacing proposent davantage de contrôle.</p>
             <p>À noter : un successeur, Assetto Corsa Evo, est en développement. ACC reste toutefois un excellent choix si vous visez spécifiquement les championnats GT3 SRO.</p>
             <ul>
-                <li>✅ Contenu GT3 SRO très complet</li>
-                <li>✅ Prix d'accès accessible</li>
-                <li>✅ Communauté française importante</li>
-                <li>❌ FFB inférieur à LMU</li>
-                <li>❌ Pas de contenu WEC/endurance natif</li>
-                <li>❌ Vieillissant face à LMU et iRacing</li>
+                <li><span class="emoji" aria-hidden="true">✅</span> Contenu GT3 SRO très complet</li>
+                <li><span class="emoji" aria-hidden="true">✅</span> Prix d'accès accessible</li>
+                <li><span class="emoji" aria-hidden="true">✅</span> Communauté française importante</li>
+                <li><span class="emoji" aria-hidden="true">❌</span> FFB inférieur à LMU</li>
+                <li><span class="emoji" aria-hidden="true">❌</span> Pas de contenu WEC/endurance natif</li>
+                <li><span class="emoji" aria-hidden="true">❌</span> Vieillissant face à LMU et iRacing</li>
             </ul>
 
             <h3>Notre verdict SimTek</h3>
@@ -1577,12 +1920,12 @@
             <!-- ARTICLE ENZO H. — Recrue Le Mans P2 -->
             <article class="article-card" id="article-enzo-h-lemans">
                 <div class="article-card-top">
-                    <span class="article-tag tag-resultat">🏆 Résultat de course</span>
+                    <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultat de course</span>
                     <h2>Enzo H. rejoint SimTek Performance et signe d'entrée un podium au Mans en Mustang GT3</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 20 juin 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
-                        <button class="like-btn" data-id="enzo-h-lemans" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="enzo-h-lemans" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <img src="enzo-h-lemans-p2.webp" alt="Enzo H. SimTek Performance — P2 qualification et course Circuit de la Sarthe" class="article-cover" onerror="this.style.display='none'" loading="lazy" decoding="async">
@@ -1597,7 +1940,7 @@
                         <h3>P2 en course — le podium confirmé</h3>
                         <p>Et la course a tenu ses promesses. Enzo conserve sa position, gère la pression, tient son rythme et franchit la ligne en <strong>deuxième position</strong>. Un <strong>podium dès la première sortie</strong> avec SimTek Performance — le genre de performance qui ne laisse aucun doute sur le niveau du nouveau venu.</p>
                         <h3>Un jeune talent à suivre de très près</h3>
-                        <p>Ce double P2 qualif/course au Mans, c'est une carte de visite qui parle d'elle-même. Enzo H. intègre SimTek Performance avec ambition, et l'équipe ne doute pas une seconde que ce n'est que le début. Bienvenue à bord, Enzo — on a hâte de voir la suite ! 🏁</p>
+                        <p>Ce double P2 qualif/course au Mans, c'est une carte de visite qui parle d'elle-même. Enzo H. intègre SimTek Performance avec ambition, et l'équipe ne doute pas une seconde que ce n'est que le début. Bienvenue à bord, Enzo — on a hâte de voir la suite ! <span class="emoji" aria-hidden="true">🏁</span></p>
                         <p>Tu veux rejoindre l'aventure ? <a href="pilot-recruitment">Postule chez SimTek Performance</a>.</p>
                     </div>
                 </div>
@@ -1606,12 +1949,12 @@
             <!-- ARTICLE LMU V1.3.3 ACTU JUIN 2026 -->
             <article class="article-card" id="article-lmu-v133">
                 <div class="article-card-top">
-                    <span class="article-tag tag-guide">📖 Actu SimRacing</span>
+                    <span class="article-tag tag-guide"><span class="emoji" aria-hidden="true">📖</span> Actu SimRacing</span>
                     <h2>Le Mans Ultimate V1.3.3 : saison 2026, LMP3 gratuite et le calendrier des grandes échéances dévoilé</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 20 juin 2026</span>
                         <span><i class="fas fa-user"></i> SimTek Performance</span>
-                        <button class="like-btn" data-id="lmu-v133" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="lmu-v133" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <img src="lmu-v133-update.webp" alt="Le Mans Ultimate V1.3 Update — LMP3 en piste" class="article-cover" onerror="this.style.display='none'" loading="lazy" decoding="async">
@@ -1627,7 +1970,7 @@
                         <ul>
                             <li><strong>26-28 juin</strong> — 6 Heures du Mans (Hypercar, LMP2, LMGT3)</li>
                             <li><strong>10-12 juillet</strong> — 4 Heures d'Imola (catégories ELMS)</li>
-                            <li><strong>Semaine du 20 octobre</strong> — 🔴 <strong>24 Heures du Mans virtuelles</strong> (Hypercar, LMP2 WEC, LMGT3)</li>
+                            <li><strong>Semaine du 20 octobre</strong> — <span class="emoji" aria-hidden="true">🔴</span> <strong>24 Heures du Mans virtuelles</strong> (Hypercar, LMP2 WEC, LMGT3)</li>
                             <li><strong>Semaine du 10 novembre</strong> — 8 Heures de Bahreïn (Hypercar, LMGT3)</li>
                             <li><strong>Semaine du 1er décembre</strong> — 6 Heures de Silverstone (Hypercar, LMGT3)</li>
                             <li><strong>Semaine du 15 décembre</strong> — 6 Heures sur circuit à confirmer</li>
@@ -1644,12 +1987,12 @@
             <!-- ARTICLE QUALIFS BARCELONE F1 2026 -->
             <article class="article-card" id="article-f1-quali-barcelone">
                 <div class="article-card-top">
-                    <span class="article-tag tag-event">⭐ Événement spécial</span>
+                    <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
                     <h2>Qualifs GP de Barcelone 2026 : Russell en pole, crash de Leclerc, Hamilton en 1ère ligne pour la 1ère fois en F1</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 30 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Formule 1</span>
-                        <button class="like-btn" data-id="f1-quali-barcelone" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="f1-quali-barcelone" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <img src="f1-quali-barcelone-2026.webp" alt="Top 3 qualifications GP Barcelone 2026 — Hamilton, Russell, Antonelli" class="article-cover" onerror="this.style.display='none'" loading="lazy" decoding="async">
@@ -1692,12 +2035,12 @@
             <!-- ARTICLE NASCAR COCA-COLA 600 2026 -->
             <article class="article-card" id="article-nascar-cocacola600">
                 <div class="article-card-top">
-                    <span class="article-tag tag-event">⭐ Événement spécial</span>
+                    <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
                     <h2>Coca-Cola 600 2026 : Suárez s'impose sous la pluie, dans l'émotion de Kyle Busch</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 25 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> NASCAR IRL</span>
-                        <button class="like-btn" data-id="nascar-cocacola600" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="nascar-cocacola600" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <img src="nascar-cocacola600.webp" alt="Daniel Suárez vainqueur Coca-Cola 600 Charlotte 2026" class="article-cover" onerror="this.style.display='none'" loading="lazy" decoding="async">
@@ -1720,12 +2063,12 @@
             <!-- ARTICLE FLORENT ERNAULT ELMS CHAMPIONNAT -->
             <article class="article-card" id="article-elms-florent">
                 <div class="article-card-top">
-                    <span class="article-tag tag-resultat">🏆 Résultat de course</span>
+                    <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultat de course</span>
                     <h2>P12 mondial : Florent Ernault termine le Championnat ELMS en LMP2 parmi les meilleurs pilotes de la planète</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 25 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
-                        <button class="like-btn" data-id="elms-florent" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="elms-florent" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <img src="paul-ricard-lmp2.webp" alt="Florent Ernault — LMP2 SimTek Performance Championnat ELMS" class="article-cover" onerror="this.style.display='none'" loading="lazy" decoding="async">
@@ -1749,12 +2092,12 @@
             <!-- ARTICLE GP CANADA F1 2026 -->
             <article class="article-card" id="article-f1-gp-canada">
                 <div class="article-card-top">
-                    <span class="article-tag tag-event">⭐ Événement spécial</span>
+                    <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
                     <h2>GP du Canada 2026 : Antonelli intouchable, Russell s'effondre, Verstappen retrouve le podium</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 24 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Formule 1</span>
-                        <button class="like-btn" data-id="f1-gp-canada" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="f1-gp-canada" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <img src="f1-gp-canada-podium.webp" alt="Podium GP Canada 2026 — Antonelli, Hamilton, Verstappen" class="article-cover" onerror="this.style.display='none'" loading="lazy" decoding="async">
@@ -1777,12 +2120,12 @@
             <!-- ARTICLE F1 SPRINT CANADA 2026 -->
             <article class="article-card" id="article-f1-sprint-canada">
                 <div class="article-card-top">
-                    <span class="article-tag tag-event">⭐ Événement spécial</span>
+                    <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
                     <h2>F1 Sprint Canada 2026 : Russell s'impose, ambiance électrique chez Mercedes</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 23 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Formule 1</span>
-                        <button class="like-btn" data-id="f1-sprint-canada" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="f1-sprint-canada" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <img src="f1-sprint-canada.webp" alt="George Russell Mercedes devant Lando Norris McLaren — Sprint F1 Canada 2026" class="article-cover" onerror="this.style.display='none'" loading="lazy" decoding="async">
@@ -1803,12 +2146,12 @@
             <!-- ARTICLE DACIA LOGAN — Nürburgring 2026 -->
             <article class="article-card" id="article-dacia-logan">
                 <div class="article-card-top">
-                    <span class="article-tag tag-event">⭐ Événement spécial</span>
-                    <h2>🏁 La Dacia Logan, l'héroïne inattendue des 24h du Nürburgring 2026</h2>
+                    <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
+                    <h2><span class="emoji" aria-hidden="true">🏁</span> La Dacia Logan, l'héroïne inattendue des 24h du Nürburgring 2026</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 18 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Endurance IRL</span>
-                        <button class="like-btn" data-id="dacia-logan" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="dacia-logan" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <img src="logan.webp" alt="Dacia Logan #300 Ollis Garage Racing — 24H Nürburgring 2026" class="article-cover" onerror="this.style.display='none'" loading="lazy" decoding="async">
@@ -1831,12 +2174,12 @@
             <!-- ARTICLE 24H NÜRBURGRING 2026 -->
             <article class="article-card" id="article-24h-nurb-2026">
                 <div class="article-card-top">
-                    <span class="article-tag tag-event">🏁 Résultats Course</span>
+                    <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">🏁</span> Résultats Course</span>
                     <h2>24H du Nürburgring 2026 : Mercedes victoire, le drame Verstappen</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 17 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Endurance IRL</span>
-                        <button class="like-btn" data-id="24h-nurb-2026" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="24h-nurb-2026" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <img src="nurb26.webp" alt="Mercedes-AMG GT3 #80 Winward Racing — Vainqueur 24H Nürburgring 2026" class="article-cover" onerror="this.style.display='none'" loading="lazy" decoding="async">
@@ -1875,12 +2218,12 @@
             <!-- ARTICLE REVOSIM x ASTON MARTIN -->
             <article class="article-card" id="article-revosim-astonmartin">
                 <div class="article-card-top">
-                    <span class="article-tag tag-analyse">⚡ Nouveauté matériel</span>
+                    <span class="article-tag tag-analyse"><span class="emoji" aria-hidden="true">⚡</span> Nouveauté matériel</span>
                     <h2>REVOSIM x Aston Martin Aramco F1 : le sim racing français s'offre une collaboration de prestige</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 18 mai 2026</span>
                         <span><i class="fas fa-user"></i> SimTek Performance</span>
-                        <button class="like-btn" data-id="revosim-astonmartin" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="revosim-astonmartin" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <img src="revosim-astonmartin.webp" alt="REVOSIM x Aston Martin Aramco F1 Team" class="article-cover" onerror="this.style.display='none'" loading="lazy" decoding="async">
@@ -1924,12 +2267,12 @@
             <!-- ARTICLE ZEUS — SIMAGIC Zeus vs FX Pro preview -->
             <article class="article-card" id="article-zeus-simagic">
                 <div class="article-card-top">
-                    <span class="article-tag tag-guide">📖 Guide Matériel</span>
+                    <span class="article-tag tag-guide"><span class="emoji" aria-hidden="true">📖</span> Guide Matériel</span>
                     <h2>SIMAGIC Zeus vs FX Pro : ce qu'on attend du nouveau volant formula en compétition endurance</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 18 mai 2026</span>
                         <span><i class="fas fa-user"></i> SimTek Performance</span>
-                        <button class="like-btn" data-id="zeus-simagic" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="zeus-simagic" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <img src="simagic-zeus.webp" alt="SIMAGIC Zeus Formula — volant simracing formula haut de gamme" class="article-cover" onerror="this.style.display='none'" loading="lazy" decoding="async">
@@ -1972,12 +2315,12 @@
             <!-- ARTICLE 0c — 6H Spa Top Split Florent/Christophe/Guillaume -->
             <article class="article-card" id="article-spa-6h">
                 <div class="article-card-top">
-                    <span class="article-tag tag-resultat">🏆 Résultat de course</span>
+                    <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultat de course</span>
                     <h2>6 Heures de Spa : SimTek Performance accroche le Top 10 en Top Split avec un équipage de trois pilotes</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 18 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
-                        <button class="like-btn" data-id="spa-6h" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="spa-6h" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <p class="article-excerpt">Engagés en BMW M4 GT3 sur les 6 Heures de Spa-Francorchamps en Top Split, Florent, Christophe et Guillaume partent depuis la P12 et livrent une course solide pour franchir la ligne en P8 au terme de six heures d'endurance intense.</p>
@@ -2000,12 +2343,12 @@
             <!-- ARTICLE 0b — Le Mans Beginner Anthony.D victoire P1 -->
             <article class="article-card" id="article-lemans-anthonyd">
                 <div class="article-card-top">
-                    <span class="article-tag tag-resultat">🏆 Résultat de course</span>
+                    <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultat de course</span>
                     <h2>Victoire d'Anthony.D au Mans : une remontée de folie depuis la P16 pour conclure le Championnat Beginner</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 18 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
-                        <button class="like-btn" data-id="lemans-anthonyd" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="lemans-anthonyd" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <p class="article-excerpt">Pénalisé par un track limit en qualification, Anthony.D s'élance depuis la 16ème place sur le Circuit de la Sarthe. Au terme d'une remontée impressionnante en BMW M4 GT3, il franchit la ligne en tête et s'offre la victoire pour la dernière manche du Championnat Beginner.</p>
@@ -2028,12 +2371,12 @@
             <!-- ARTICLE 0 — Barcelone Top Split Maxime (résultat) -->
             <article class="article-card" id="article-barcelone-maxime">
                 <div class="article-card-top">
-                    <span class="article-tag tag-resultat">🏆 Résultat de course</span>
+                    <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultat de course</span>
                     <h2>P3 en Top Split à Barcelone : Maxime s'offre un podium de référence sur Le Mans Ultimate</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 18 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
-                        <button class="like-btn" data-id="barcelone-maxime" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="barcelone-maxime" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <p class="article-excerpt">Engagé en solo en Split 1 sur le Circuit de Barcelone-Catalunya, Maxime décroche une belle troisième place au terme d'une course de 2 heures maîtrisée de bout en bout, avec Chris et Flo à l'ingénierie pour gérer la stratégie en direct.</p>
@@ -2058,12 +2401,12 @@
             <!-- ARTICLE 1 — 4h Paul Ricard (résultat) -->
             <article class="article-card" id="article-paul-ricard">
                 <div class="article-card-top">
-                    <span class="article-tag tag-resultat">🏆 Résultat de course</span>
+                    <span class="article-tag tag-resultat"><span class="emoji" aria-hidden="true">🏆</span> Résultat de course</span>
                     <h2>4 Heures de Paul Ricard — 1 victoire, 2 podiums, 5 équipages : quel week-end pour SimTek !</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 12 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
-                        <button class="like-btn" data-id="paul-ricard" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="paul-ricard" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <span class="article-no-cover"></span>
@@ -2102,12 +2445,12 @@
             <!-- ARTICLE 2 — 6h Spa (événement à venir) -->
             <article class="article-card" id="article-spa-2026">
                 <div class="article-card-top">
-                    <span class="article-tag tag-event">⭐ Événement spécial</span>
+                    <span class="article-tag tag-event"><span class="emoji" aria-hidden="true">⭐</span> Événement spécial</span>
                     <h2>6 Heures de Spa-Francorchamps 2026 : SimTek Performance en piste ce week-end</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 14 mai 2026</span>
                         <span><i class="fas fa-flag-checkered"></i> Le Mans Ultimate</span>
-                        <button class="like-btn" data-id="spa-2026" data-base="0"><span class="thumb">👍</span><span class="like-count">0</span></button>
+                        <button class="like-btn" data-id="spa-2026" data-base="0"><span class="thumb"><span class="emoji" aria-hidden="true">👍</span></span><span class="like-count">0</span></button>
                     </div>
                 </div>
                 <p class="article-excerpt">Après le succès de Paul Ricard, SimTek Performance enchaîne avec les 6 Heures de Spa-Francorchamps sur Le Mans Ultimate — un événement Open Entry Team en Hypercar et LMGT3 les 15, 16 et 17 mai 2026.</p>
@@ -2133,7 +2476,7 @@
             <!-- ARTICLE 3 — Guide recrutement (SEO long-tail) -->
             <article class="article-card" id="article-guide-recrutement">
                 <div class="article-card-top">
-                    <span class="article-tag tag-guide">📖 Guide</span>
+                    <span class="article-tag tag-guide"><span class="emoji" aria-hidden="true">📖</span> Guide</span>
                     <h2>Comment rejoindre une équipe simracing professionnelle en France : le guide complet</h2>
                     <div class="article-meta">
                         <span><i class="fas fa-calendar"></i> 10 mai 2026</span>
@@ -2170,15 +2513,15 @@
         <h2>Découvrir SimTek Performance</h2>
         <div class="internal-links-grid">
             <a href="pilot-recruitment" class="internal-link-card">
-                <span class="ilc-icon">🏁</span>
+                <span class="ilc-icon"><span class="emoji" aria-hidden="true">🏁</span></span>
                 <div class="ilc-text"><strong>Rejoindre l'équipe</strong><span>Recrutement ouvert</span></div>
             </a>
             <a href="team" class="internal-link-card">
-                <span class="ilc-icon">👥</span>
+                <span class="ilc-icon"><span class="emoji" aria-hidden="true">👥</span></span>
                 <div class="ilc-text"><strong>Notre équipe</strong><span>Pilotes & staff</span></div>
             </a>
             <a href="/planning" class="internal-link-card">
-                <span class="ilc-icon">📅</span>
+                <span class="ilc-icon"><span class="emoji" aria-hidden="true">📅</span></span>
                 <div class="ilc-text"><strong>Planning courses</strong><span>Calendrier LMU</span></div>
             </a>
         </div>
