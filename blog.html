@@ -782,6 +782,40 @@ footer p:first-child { color: var(--text-soft); }
     .social-links { grid-column: 1; grid-row: auto; margin-top: 18px; }
 }
 
+
+/* ═══ Mobile : liste d'articles compacte (photo à gauche, début de l'article à droite) ═══ */
+@media (max-width: 768px) {
+    .articles-grid { gap: 14px; }
+    .article-card {
+        display: grid; grid-template-columns: 112px minmax(0, 1fr);
+        grid-template-areas: "img top" "img excerpt" "act act" "full full";
+        column-gap: 0; align-self: stretch;
+    }
+    .article-card > .article-cover { grid-area: img; width: 100%; height: 100%; min-height: 150px; max-height: none; object-fit: cover; object-position: center; order: 0; }
+    .article-card > .article-no-cover { grid-area: img; width: 100%; height: 100%; min-height: 150px; background: linear-gradient(160deg, rgba(255,26,117,.28), rgba(255,26,117,.06)); opacity: 1; }
+    .article-card > .article-card-top { grid-area: top; order: 0; padding: 14px 14px 0; }
+    .article-card > .article-excerpt { grid-area: excerpt; order: 0; min-height: 0; padding: 0 14px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.55; flex-grow: 0;
+        display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+    .article-card > .article-card-actions, .article-card > .article-toggle { grid-area: act; order: 0; }
+    .article-card > .article-full { grid-area: full; order: 0; }
+    .article-card .article-tag { margin-bottom: 8px; font-size: 10px; letter-spacing: .12em; }
+    .article-card h2 { min-height: 0; margin-bottom: 8px; font-size: 15.5px; line-height: 1.3;
+        display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+    .article-meta { margin-bottom: 10px; gap: 4px 12px; font-size: 12px; }
+    .article-meta span { white-space: nowrap; }
+    .article-meta .like-btn { margin-left: 0; }
+    .article-card-actions { margin: 0; padding: 12px 14px; border-top: 1px solid var(--line); }
+    .article-card-actions .article-toggle, .article-card > .article-toggle { padding: 9px 16px; font-size: 12.5px; }
+    .article-card > .article-toggle { margin: 12px 14px; justify-self: start; }
+    .article-card-actions .share-btns { display: none; }
+    .article-card:has(> .article-no-cover) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "img" "top" "excerpt" "act" "full"; }
+    .article-card:has(> .article-no-cover) > .article-no-cover { min-height: 4px; height: 4px; }
+    .article-card:has(> .article-no-cover) > .article-card-top { padding-top: 16px; }
+}
+
+.like-btn .emoji { display: inline; }
+@media (max-width: 768px) { .article-meta span:nth-child(2) { display: none; } }
+.article-close-bottom { margin: 24px 0 0; }
 </style>
 </head>
 <body>
@@ -2846,6 +2880,22 @@ footer p:first-child { color: var(--text-soft); }
             if (menu && burger && menu.classList.contains('active')) { burger.click(); }
         });
     } catch (err) {}
+})();
+</script>
+<script>
+/* Blog : bouton « Réduire » en bas de chaque article ouvert */
+(function () {
+    document.querySelectorAll('.article-card').forEach(function (card) {
+        var inner = card.querySelector('.article-full-inner'), toggle = card.querySelector('.article-toggle');
+        if (!inner || !toggle) return;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'article-toggle article-close-bottom'; b.textContent = 'Réduire l\u2019article \u25B2';
+        b.addEventListener('click', function () {
+            toggle.click();
+            setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+        });
+        inner.appendChild(b);
+    });
 })();
 </script>
 </body>
