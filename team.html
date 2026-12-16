@@ -349,14 +349,21 @@
         /* Structure en colonnes alignées */
         .directors-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 25px;
             margin-bottom: 40px;
-            max-width: 1300px;
+            max-width: 900px;
             margin-left: auto;
             margin-right: auto;
         }
         
+        /* Direction : Guillaume.W (propriétaire) seul et centré au-dessus, Christophe.A et Benjamin en dessous */
+        .directors-grid .person-card:first-child {
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: calc(50% - 12.5px);
+        }
+
         .teams-columns-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
