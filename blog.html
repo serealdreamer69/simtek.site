@@ -826,6 +826,34 @@ footer p:first-child { color: var(--text-soft); }
 #proof-lightbox .plb-close:hover { border-color: #ff1a75; }
 #proof-lightbox .plb-close:hover::before { color: #ff1a75; }
 #proof-lightbox img { max-height: calc(94vh - 4px); }
+
+/* ═══ Mobile v2 : miniature entière (non rognée) à gauche du titre, début de l'article en dessous ═══ */
+@media (max-width: 768px) {
+    .article-card {
+        grid-template-columns: 128px minmax(0, 1fr);
+        grid-template-areas: "img top" "excerpt excerpt" "act act" "full full";
+    }
+    .article-card > .article-cover {
+        grid-area: img; align-self: center; justify-self: stretch;
+        width: calc(100% - 14px); height: auto; min-height: 0; max-height: none; margin-left: 14px;
+        object-fit: contain; border-radius: 4px; border: 1px solid var(--line);
+    }
+    .article-card > .article-card-top { padding: 14px 14px 6px 12px; }
+    .article-card > .article-excerpt { margin: 4px 0 14px; padding: 0 14px; -webkit-line-clamp: 4; line-clamp: 4; }
+    .article-card:has(> .article-no-cover) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "img" "top" "excerpt" "act" "full"; }
+}
+
+@media (max-width: 768px) { .article-card h2 { -webkit-line-clamp: 5 !important; line-clamp: 5 !important; } }
+
+/* Mobile : seulement miniature + titre + date ; le texte apparaît au clic sur « Lire l'article » */
+@media (max-width: 768px) {
+    .article-card > .article-excerpt { display: none !important; }
+    .article-card { grid-template-areas: "img top" "act act" "full full"; }
+    .article-card > .article-card-top { padding-bottom: 10px; }
+    .article-card:has(> .article-no-cover) { grid-template-areas: "img" "top" "act" "full"; }
+    .article-card-actions { border-top: 0; padding-top: 4px; }
+    .article-card > .article-toggle { margin-top: 2px; }
+}
 </style>
 </head>
 <body>
