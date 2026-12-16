@@ -37,6 +37,7 @@
     <link rel="dns-prefetch" href="https://player.twitch.tv">
     <!-- Préchargement du logo hero (améliore LCP) -->
     <link rel="preload" href="Logo_SIMTEK.webp" as="image" fetchpriority="high">
+    <link rel="preload" as="image" href="hero-duel.webp" imagesrcset="hero-duel-900.webp 900w, hero-duel.webp 1672w" imagesizes="100vw" fetchpriority="high">
     
     <script type="application/ld+json">
     {
@@ -74,6 +75,7 @@
     <!-- Polices auto-hébergées (dossier fonts/) -->
     <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <style>
 /* ═══════════════════════════════════════════════════════════
    SimTek Performance — Refonte visuelle (index)
@@ -771,6 +773,9 @@ footer p:first-child { color: var(--text-soft); }
         font-size: 30px;
     }
     #palmares.js-collapsible h2::before { flex-basis: 100%; margin-bottom: 8px; }
+    #palmares.js-collapsible h2 { position: relative; cursor: pointer; }
+    #palmares .palmares-toggle { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; background: none; border: 0; cursor: pointer; }
+    #palmares .palmares-toggle[hidden] { display: none; }
     #palmares.js-collapsible h2::after {
         content: ""; width: 11px; height: 11px; margin-right: 4px;
         border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
@@ -826,7 +831,7 @@ footer p:first-child { color: var(--text-soft); }
 
     <main>
     <section class="hero" id="hero">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+        <video class="hero-video" muted loop playsinline preload="none">
             <source src="488video.webm" type="video/webm">
             <source src="488video.mp4" type="video/mp4">
         </video>
@@ -861,7 +866,7 @@ footer p:first-child { color: var(--text-soft); }
                             <span class="palmares-detail">Victoire en Hypercar pour Clément, Bryan et Hugo en Porsche 963 : 398 tours, meilleur tour en 3:27.117.</span>
                             <span class="palmares-proof"><span class="emoji" aria-hidden="true">✔</span> Capture du jeu à l'appui · lire l'article</span>
                         </span>
-                        <img class="palmares-thumb" src="preuve-24h-lemans-hypercar-p1.webp" alt="Capture in-game Le Mans Ultimate : SimTek Performance Hypercar a terminé 1er aux 24 Heures du Mans" width="1325" height="715" loading="lazy">
+                        <img class="palmares-thumb" src="preuve-24h-lemans-hypercar-p1-400.webp" srcset="preuve-24h-lemans-hypercar-p1-400.webp 400w, preuve-24h-lemans-hypercar-p1-800.webp 800w" sizes="(max-width: 720px) 300px, 168px" alt="Capture in-game Le Mans Ultimate : SimTek Performance Hypercar a terminé 1er aux 24 Heures du Mans" width="1325" height="715" loading="lazy">
                         <span class="palmares-date">25 oct. 2026</span>
                     </a>
                 </li>
@@ -873,7 +878,7 @@ footer p:first-child { color: var(--text-soft); }
                             <span class="palmares-detail">Victoire en GT3 pour Florent, Thibault C., Maxime et Christophe en Porsche GT3 : 353 tours, meilleur tour en 3:55.813.</span>
                             <span class="palmares-proof"><span class="emoji" aria-hidden="true">✔</span> Capture du jeu à l'appui · lire l'article</span>
                         </span>
-                        <img class="palmares-thumb" src="preuve-24h-lemans-gt3-p1.webp" alt="Capture in-game Le Mans Ultimate : SimTek Performance Elite a terminé 1er en GT3 aux 24 Heures du Mans" width="1260" height="723" loading="lazy">
+                        <img class="palmares-thumb" src="preuve-24h-lemans-gt3-p1-400.webp" srcset="preuve-24h-lemans-gt3-p1-400.webp 400w, preuve-24h-lemans-gt3-p1-800.webp 800w" sizes="(max-width: 720px) 300px, 168px" alt="Capture in-game Le Mans Ultimate : SimTek Performance Elite a terminé 1er en GT3 aux 24 Heures du Mans" width="1260" height="723" loading="lazy">
                         <span class="palmares-date">25 oct. 2026</span>
                     </a>
                 </li>
@@ -954,8 +959,16 @@ footer p:first-child { color: var(--text-soft); }
     // Twitch exige que le domaine hébergeant la page soit passé dans "parent".
     // On le lit automatiquement : ça marche sur simtekperformance.com, www., et les previews Vercel.
     var parent = window.location.hostname || "localhost";
-    player.src = "https://player.twitch.tv/?channel=" + CHANNEL +
+    var src = "https://player.twitch.tv/?channel=" + CHANNEL +
         "&parent=" + encodeURIComponent(parent) + "&muted=true";
+    // Le lecteur Twitch est lourd (~1,5 Mo de JS) : on ne le charge que lorsqu'on s'en approche.
+    function load() { if (!player.src) player.src = src; }
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            if (entries.some(function (e) { return e.isIntersecting; })) { load(); io.disconnect(); }
+        }, { rootMargin: '400px 0px' });
+        io.observe(document.getElementById("twitch-live-wrapper") || player);
+    } else { load(); }
 })();
 </script>
 
@@ -963,13 +976,13 @@ footer p:first-child { color: var(--text-soft); }
         <h2><span class="emoji" aria-hidden="true">📸</span> Galerie</h2>
         <div class="gallery-grid">
             <div class="gallery-image-container scroll-animate scale-up delay-1" onclick="openLightbox(0)">
-                <img src="preuve-24h-lemans-hypercar-p1.webp" loading="lazy" alt="SimTek Performance Hypercar 1re aux 24 Heures du Mans sur Le Mans Ultimate, Porsche 963" width="1325" height="715">
+                <img src="preuve-24h-lemans-hypercar-p1-800.webp" srcset="preuve-24h-lemans-hypercar-p1-800.webp 800w, preuve-24h-lemans-hypercar-p1.webp 1325w" sizes="(max-width: 900px) 100vw, 400px" loading="lazy" alt="SimTek Performance Hypercar 1re aux 24 Heures du Mans sur Le Mans Ultimate, Porsche 963" width="1325" height="715">
             </div>
             <div class="gallery-image-container scroll-animate scale-up delay-2" onclick="openLightbox(1)">
-                <img src="preuve-24h-lemans-gt3-p1.webp" loading="lazy" alt="SimTek Performance Elite 1re en GT3 aux 24 Heures du Mans sur Le Mans Ultimate, Porsche GT3" width="1260" height="723">
+                <img src="preuve-24h-lemans-gt3-p1-800.webp" srcset="preuve-24h-lemans-gt3-p1-800.webp 800w, preuve-24h-lemans-gt3-p1.webp 1260w" sizes="(max-width: 900px) 100vw, 400px" loading="lazy" alt="SimTek Performance Elite 1re en GT3 aux 24 Heures du Mans sur Le Mans Ultimate, Porsche GT3" width="1260" height="723">
             </div>
             <div class="gallery-image-container scroll-animate scale-up delay-3" onclick="openLightbox(2)">
-                <img src="car-top.webp" loading="lazy" alt="SIMTEK Performance - Vue de dessus">
+                <img src="car-top-700.webp" srcset="car-top-700.webp 700w, car-top.webp 1831w" sizes="(max-width: 900px) 100vw, 400px" loading="lazy" alt="SIMTEK Performance - Vue de dessus">
             </div>
         </div>
     </section>
@@ -1028,7 +1041,12 @@ footer p:first-child { color: var(--text-soft); }
 
                 const heroImg = document.createElement('img');
                 heroImg.className = 'hero-photo';
+                heroImg.srcset = 'hero-duel-900.webp 900w, ' + HERO_PHOTO + ' 1672w';
+                heroImg.sizes = '100vw';
                 heroImg.src = HERO_PHOTO;
+                heroImg.width = 1672; heroImg.height = 941;
+                heroImg.setAttribute('fetchpriority', 'high');
+                heroImg.decoding = 'async';
                 heroImg.alt = 'SimTek Performance';
                 heroImg.addEventListener('load', function() {
                     // Ajuste le cadre au ratio réel de la photo, pour éviter tout espace vide
@@ -1042,6 +1060,8 @@ footer p:first-child { color: var(--text-soft); }
             } else {
                 const heroVideo = heroSection.querySelector('.hero-video');
                 if (heroVideo) {
+                    heroVideo.preload = 'auto';
+                    var pp = heroVideo.play(); if (pp && pp.catch) pp.catch(function () {});
                     heroVideo.addEventListener('loadedmetadata', function() {
                         // Ajuste le cadre au ratio réel de la vidéo, pour éviter tout espace vide
                         if (heroVideo.videoWidth && heroVideo.videoHeight) {
@@ -1205,28 +1225,28 @@ document.addEventListener('DOMContentLoaded', function () {
     var sec = document.getElementById('palmares');
     var title = document.getElementById('palmares-titre');
     if (!sec || !title) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'palmares-toggle'; btn.hidden = true;
+    btn.setAttribute('aria-label', 'Afficher ou masquer le palmarès');
+    title.appendChild(btn);
     var mq = window.matchMedia('(max-width: 720px)');
     function toggle() {
         var open = sec.classList.toggle('palmares-open');
-        title.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
-    function onKey(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }
     function apply() {
         if (mq.matches) {
             sec.classList.add('js-collapsible');
             sec.classList.remove('palmares-open');
-            title.setAttribute('role', 'button');
-            title.setAttribute('tabindex', '0');
-            title.setAttribute('aria-expanded', 'false');
+            btn.hidden = false;
+            btn.setAttribute('aria-expanded', 'false');
         } else {
             sec.classList.remove('js-collapsible', 'palmares-open');
-            title.removeAttribute('role');
-            title.removeAttribute('tabindex');
-            title.removeAttribute('aria-expanded');
+            btn.hidden = true;
+            btn.removeAttribute('aria-expanded');
         }
     }
     title.addEventListener('click', function () { if (mq.matches) toggle(); });
-    title.addEventListener('keydown', function (e) { if (mq.matches) onKey(e); });
     if (mq.addEventListener) mq.addEventListener('change', apply); else mq.addListener(apply);
     apply();
 })();
